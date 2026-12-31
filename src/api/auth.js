@@ -5,14 +5,34 @@ import { env } from "../config/env.js";
 
 export async function login(email, password) {
   const res = await http.post("/auth/login", { email: email.trim(), password }, { auth: false });
+  // A 202 response is an MFA challenge, not an authenticated session. Keep its
+  // opaque token in AuthContext memory only; never persist it with session tokens.
+  if (res?.mfa_required) return { mfaRequired: true, challenge: res };
   if (env.AUTH_MODE === "body") tokenStore.set(res);
-  return res.user;
+  return { mfaRequired: false, user: res.user };
 }
 
-export const register = ({ email, password, fullName }) =>
-  http.post("/users", { email: email.trim(), password, full_name: fullName?.trim() || null }, { auth: false });
+export const register = ({ email, password, fullName, preferredLanguage, timezone, acceptPrivacyNotice, marketingOptIn }) =>
+  http.post("/auth/register", {
+    email: email.trim(),
+    password,
+    full_name: fullName.trim(),
+    preferred_language: preferredLanguage,
+    timezone,
+    accept_privacy_notice: Boolean(acceptPrivacyNotice),
+    marketing_opt_in: Boolean(marketingOptIn),
+  }, { auth: false });
 
 export const verifyEmail = (token) => http.post("/auth/verify-email", { token }, { auth: false });
+
+export async function verifyMfa(mfaToken, code) {
+  const result = await http.post("/auth/mfa/verify", { mfa_token: mfaToken, code }, { auth: false });
+  if (env.AUTH_MODE === "body") tokenStore.set(result);
+  return result.user;
+}
+
+export const resendMfa = (mfaToken) =>
+  http.post("/auth/mfa/resend", { mfa_token: mfaToken }, { auth: false });
 
 export const resendVerification = (email) =>
   http.post("/auth/resend-verification", { email: email.trim() }, { auth: false });

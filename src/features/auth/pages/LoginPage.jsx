@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../../auth/AuthContext.jsx";
 import { env } from "../../../config/env.js";
@@ -13,7 +14,8 @@ import Alert from "../../../components/ui/Alert.jsx";
 import AuthHeading from "../../../components/ui/AuthHeading.jsx";
 
 export default function LoginPage() {
-  useDocumentTitle("Sign in");
+  const { t } = useTranslation();
+  useDocumentTitle(t("auth.signIn", "Sign in"));
   const { login, sessionExpired } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -41,7 +43,11 @@ export default function LoginPage() {
 
     setSubmitting(true);
     try {
-      await login(values.email, values.password);
+      const result = await login(values.email, values.password);
+      if (result.mfaRequired) {
+        navigate("/mfa", { replace: true });
+        return;
+      }
       // GuestOnly sees the new session and redirects to `next` (validated) or the dashboard.
     } catch (err) {
       if (isApiError(err) && err.code === "EMAIL_NOT_VERIFIED") {
@@ -50,8 +56,8 @@ export default function LoginPage() {
       }
       setErrors(fieldErrors(err));
       setFormError(err);
-      if (isApiError(err) && (err.code === "TOO_MANY_LOGIN_ATTEMPTS" || err.code === "RATE_LIMIT_EXCEEDED")) {
-        lock.start(retryAfterOf(err) || 30);
+      if (isApiError(err) && (err.code === "TOO_MANY_LOGIN_ATTEMPTS" || err.code === "TOO_MANY_MFA_REQUESTS" || err.code === "RATE_LIMIT_EXCEEDED")) {
+        lock.start(retryAfterOf(err) || env.RESEND_COOLDOWN_SECONDS);
       }
     } finally {
       setSubmitting(false);
@@ -63,7 +69,7 @@ export default function LoginPage() {
 
   return (
     <>
-      <AuthHeading title="Sign in">Welcome back. Enter your details to continue.</AuthHeading>
+      <AuthHeading title={t("auth.signIn", "Sign in")}>{t("auth.loginDescription", "Welcome back. Enter your details to continue.")}</AuthHeading>
 
       {notice && <Alert tone="success">{notice}</Alert>}
       {sessionExpired && !notice && <Alert tone="info">Your session expired. Sign in again to continue.</Alert>}
@@ -87,7 +93,7 @@ export default function LoginPage() {
 
       <form className="form" onSubmit={onSubmit} noValidate>
         <TextField
-          label="Email"
+          label={t("auth.email", "Email")}
           type="email"
           name="email"
           autoComplete="username"
@@ -98,7 +104,7 @@ export default function LoginPage() {
           error={errors.email}
         />
         <PasswordField
-          label="Password"
+          label={t("auth.password", "Password")}
           name="password"
           autoComplete="current-password"
           value={values.password}
@@ -107,18 +113,18 @@ export default function LoginPage() {
         />
         <div className="form__row form__row--end">
           <Link to="/forgot-password" className="link">
-            Forgot password?
+            {t("auth.forgotPassword", "Forgot password?")}
           </Link>
         </div>
         <Button type="submit" block loading={submitting} disabled={lock.active}>
-          {lock.active ? `Try again in ${formatDuration(lock.remaining)}` : "Sign in"}
+          {lock.active ? `${t("auth.tryAgainIn", "Try again in")} ${formatDuration(lock.remaining)}` : t("auth.signIn", "Sign in")}
         </Button>
       </form>
 
       <p className="auth-switch">
-        New here?{" "}
+        {t("auth.newHere", "New here?")}{" "}
         <Link to="/register" className="link">
-          Create an account
+          {t("auth.createAccount", "Create an account")}
         </Link>
       </p>
     </>

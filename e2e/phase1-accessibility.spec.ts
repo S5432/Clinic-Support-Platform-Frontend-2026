@@ -28,7 +28,6 @@ test("authenticated app shell has no WCAG 2.1 AA accessibility violations", asyn
 });
 
 test("development component gallery has no WCAG 2.1 AA accessibility violations", async ({ page }) => {
-  await signInAsPatient(page);
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.goto("/dev/components");
   await expect(page.getByRole("heading", { name: "Design system gallery" })).toBeVisible();

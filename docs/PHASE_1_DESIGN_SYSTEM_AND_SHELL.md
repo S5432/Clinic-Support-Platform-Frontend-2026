@@ -46,3 +46,13 @@ The browser suite includes axe WCAG 2.1 AA checks for both the authenticated app
 - [ ] Owner approves the logo, colors and dashboard mock in `/dev/components`.
 
 **Scope boundary:** this phase builds the reusable UI foundation and navigation shell. Workspace feature pages intentionally remain placeholders until their scheduled phases. The Day Line shows a live current-time marker but does not fabricate appointment data.
+
+## Owner-test regression follow-up (31 December 2026)
+
+The owner reported two Playwright failures after the Phase 1 run. This Phase 2 Part 1 archive includes these targeted corrections:
+
+- The disabled topbar search accessible name now contains its visible `Search` label and `⌘ K` hint; the account menu name includes the visible avatar initials.
+- The development-only `/dev/components` gallery is mounted as a direct development route with its own Suspense fallback, so it can be opened directly without requiring an authenticated workspace route.
+- The existing WCAG 2.1 AA browser tests remain enabled; no axe rules were disabled or excluded.
+
+Re-run `npm run test:e2e` locally to verify these regression fixes in the owner's browser environment.

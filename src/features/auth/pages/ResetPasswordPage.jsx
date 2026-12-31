@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { resetPassword } from "../../../api/auth.js";
+import { env } from "../../../config/env.js";
 import { fieldErrors, isApiError, retryAfterOf } from "../../../api/errors.js";
 import { useCountdown } from "../../../hooks/useCountdown.js";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
@@ -15,7 +17,8 @@ import AuthHeading from "../../../components/ui/AuthHeading.jsx";
 import Icon from "../../../components/ui/Icon.jsx";
 
 export default function ResetPasswordPage() {
-  useDocumentTitle("Choose a new password");
+  const { t } = useTranslation();
+  useDocumentTitle(t("auth.resetTitle", "Choose a new password"));
   const token = useUrlToken();
   const navigate = useNavigate();
   const [values, setValues] = useState({ password: "", confirm: "" });
@@ -52,7 +55,7 @@ export default function ResetPasswordPage() {
       if (server.new_password) setErrors({ password: server.new_password }); // a rejected attempt does not burn the token
       else setFormError(err);
       const seconds = retryAfterOf(err);
-      if (seconds) wait.start(seconds);
+      if (seconds || err?.status === 429) wait.start(seconds || env.RESEND_COOLDOWN_SECONDS);
     } finally {
       setSubmitting(false);
     }
@@ -61,11 +64,11 @@ export default function ResetPasswordPage() {
   if (tokenInvalid) {
     return (
       <>
-        <AuthHeading title="This link is no longer valid" icon={<Icon name="alert" size={28} />}>
-          The reset link has expired or was already used. Request a new one to continue.
+        <AuthHeading title={t("auth.invalidResetTitle", "This link is no longer valid")} icon={<Icon name="alert" size={28} />}>
+          {t("auth.invalidResetDescription", "The reset link has expired or was already used. Request a new one to continue.")}
         </AuthHeading>
         <ButtonLink to="/forgot-password" block>
-          Request a new reset link
+          {t("auth.requestNewReset", "Request a new reset link")}
         </ButtonLink>
       </>
     );
@@ -73,25 +76,25 @@ export default function ResetPasswordPage() {
 
   return (
     <>
-      <AuthHeading title="Choose a new password">You’ll be signed out everywhere and asked to sign in again.</AuthHeading>
+      <AuthHeading title={t("auth.resetTitle", "Choose a new password")}>{t("auth.resetDescription", "You’ll be signed out everywhere and asked to sign in again.")}</AuthHeading>
       <ErrorAlert error={formError}>{wait.active && <>Try again in {formatDuration(wait.remaining)}.</>}</ErrorAlert>
 
       <form className="form" onSubmit={onSubmit} noValidate>
         <div>
           <PasswordField
-            label="New password"
+            label={t("auth.newPassword", "New password")}
             name="new-password"
             autoComplete="new-password"
             autoFocus
             value={values.password}
             onChange={onChange("password")}
             error={errors.password}
-            hint="At least 8 characters."
+            hint={t("auth.passwordHint", "Use 8–128 characters.")}
           />
           <PasswordStrength password={values.password} />
         </div>
         <PasswordField
-          label="Confirm new password"
+          label={t("auth.confirmPassword", "Confirm new password")}
           name="confirm-password"
           autoComplete="new-password"
           value={values.confirm}
@@ -99,13 +102,13 @@ export default function ResetPasswordPage() {
           error={errors.confirm}
         />
         <Button type="submit" block loading={submitting} disabled={wait.active}>
-          Update password
+          {t("auth.updatePassword", "Update password")}
         </Button>
       </form>
 
       <p className="auth-switch">
         <Link to="/login" className="link">
-          Back to sign in
+          {t("auth.backToSignIn", "Back to sign in")}
         </Link>
       </p>
     </>

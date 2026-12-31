@@ -1,6 +1,6 @@
 # API coverage
 
-Primary phase for each backend operation. Some are reused in other phases; `POST /appointments` and the patient cancel and reschedule calls are built in Phase 3.
+Phase 2 is delivered in two parts: **Part 1** covers registration, verification, login/MFA and password recovery; **Part 2** covers invitations and authenticated profile/security/session management. Primary phase for each backend operation. Some are reused in other phases; `POST /appointments` and the patient cancel and reschedule calls are built in Phase 3.
 
 | Phase | Method | Path |
 |---|---|---|

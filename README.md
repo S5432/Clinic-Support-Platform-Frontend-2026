@@ -68,3 +68,19 @@ Reusable primitives live in `src/design-system/components`; workspace navigation
 - The medical conversational chatbot is intentionally not implemented. Do not treat `/ai/tools` as a conversational endpoint.
 - Cookie mode must only be enabled after confirming backend cookie attributes, CSRF response shape and CORS settings.
 - Phase 1 workspace pages are shell placeholders. Patient booking, clinical records, support workflows, schedules and admin clinic operations are implemented in later phases.
+
+
+## Phase 2 delivery status
+
+Phase 2 is split into two independently verifiable deliveries. Part 1 implements patient registration, email verification/resend, password login, email MFA login, forgot password and reset password. Part 2 is reserved for invitations and authenticated account/security management. The local FastAPI backend is expected at port `8001` through the Vite `/api` proxy.
+
+
+## Phase 2 Part 1
+
+Implemented public authentication journeys: patient registration (`POST /auth/register`), email verification and neutral resend, password login, `202` email-MFA challenge/verify/resend, forgot password and one-time reset password. Registration sends the required privacy acceptance, optional marketing preference, preferred language and detected/editable IANA time zone. MFA challenge data remains in AuthContext memory only.
+
+Phase 1 regression fixes included: accessible labels now include visible button content, and the development-only component gallery has an explicit Suspense boundary and a direct development route.
+
+Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm run test:e2e`. The E2E suite now includes Phase 2 Part 1 request/flow checks. Start the backend on port `8001` before `npm run api:types`.
+
+**Dependency audit note:** The owner reported 8 npm audit findings (3 moderate, 3 high, 2 critical) after installing dependencies. Do not run `npm audit fix --force` blindly; inspect `npm audit` and assess breaking upgrades separately before deployment.

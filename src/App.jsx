@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import Aurora from "./components/layout/Aurora.jsx";
 import AuthLayout from "./components/layout/AuthLayout.jsx";
@@ -13,6 +13,7 @@ const ForgotPasswordPage = lazy(() => import("./features/auth/pages/ForgotPasswo
 const ResetPasswordPage = lazy(() => import("./features/auth/pages/ResetPasswordPage.jsx"));
 const CheckEmailPage = lazy(() => import("./features/auth/pages/CheckEmailPage.jsx"));
 const VerifyEmailPage = lazy(() => import("./features/auth/pages/VerifyEmailPage.jsx"));
+const MfaPage = lazy(() => import("./features/auth/pages/MfaPage.jsx"));
 const DashboardPage = lazy(() => import("./features/dashboard/DashboardPage.jsx"));
 const ProfilePage = lazy(() => import("./features/account/pages/ProfilePage.jsx"));
 const SecurityPage = lazy(() => import("./features/account/pages/SecurityPage.jsx"));
@@ -23,17 +24,82 @@ const ForbiddenPage = lazy(() => import("./pages/ForbiddenPage.jsx"));
 const ComponentGallery = import.meta.env.DEV ? lazy(() => import("./design-system/pages/ComponentGallery.jsx")) : null;
 
 export default function App() {
-  return <><Aurora/><Routes>
-    <Route element={<GuestOnly/>}><Route element={<AuthLayout/>}><Route path="/login" element={<LoginPage/>}/><Route path="/register" element={<RegisterPage/>}/><Route path="/forgot-password" element={<ForgotPasswordPage/>}/></Route></Route>
-    <Route element={<AuthLayout/>}><Route path="/check-email" element={<CheckEmailPage/>}/><Route path="/verify-email" element={<VerifyEmailPage/>}/><Route path="/reset-password" element={<ResetPasswordPage/>}/></Route>
-    <Route element={<RequireAuth/>}><Route element={<AppLayout/>}>
-      <Route index element={<DashboardPage/>}/><Route path="account" element={<ProfilePage/>}/><Route path="account/security" element={<SecurityPage/>}/>
-      <Route path="app" element={<RequireWorkspaceRole workspace="patient"/>}><Route index element={<WorkspaceHomePage workspace="patient"/>}/><Route path="book" element={<WorkspaceSectionPage/>}/><Route path="appointments" element={<WorkspaceSectionPage/>}/><Route path="support" element={<WorkspaceSectionPage/>}/><Route path="help" element={<WorkspaceSectionPage/>}/><Route path="notifications" element={<WorkspaceSectionPage/>}/></Route>
-      <Route path="staff" element={<RequireWorkspaceRole workspace="staff"/>}><Route index element={<WorkspaceHomePage workspace="staff"/>}/><Route path="appointments" element={<WorkspaceSectionPage/>}/><Route path="requests" element={<WorkspaceSectionPage/>}/><Route path="escalations" element={<WorkspaceSectionPage/>}/><Route path="leads" element={<WorkspaceSectionPage/>}/><Route path="knowledge" element={<WorkspaceSectionPage/>}/></Route>
-      <Route path="doctor" element={<RequireWorkspaceRole workspace="doctor"/>}><Route index element={<WorkspaceHomePage workspace="doctor"/>}/><Route path="appointments" element={<WorkspaceSectionPage/>}/><Route path="escalations" element={<WorkspaceSectionPage/>}/><Route path="leads" element={<WorkspaceSectionPage/>}/><Route path="knowledge" element={<WorkspaceSectionPage/>}/></Route>
-      <Route path="admin" element={<RequireWorkspaceRole workspace="admin"/>}><Route index element={<WorkspaceHomePage workspace="admin"/>}/><Route path="clinic" element={<WorkspaceSectionPage/>}/><Route path="services" element={<WorkspaceSectionPage/>}/><Route path="schedules" element={<WorkspaceSectionPage/>}/><Route path="users" element={<RequireAdmin/>}><Route index element={<UsersPage/>}/><Route path=":id" element={<UserDetailPage/>}/></Route><Route path="roles" element={<WorkspaceSectionPage/>}/><Route path="knowledge" element={<WorkspaceSectionPage/>}/><Route path="privacy" element={<WorkspaceSectionPage/>}/><Route path="launch" element={<WorkspaceSectionPage/>}/></Route>
-      {ComponentGallery && <Route path="dev/components" element={<ComponentGallery/>}/>}
-    </Route></Route>
-    <Route path="403" element={<ForbiddenPage/>}/><Route path="404" element={<NotFoundPage/>}/><Route path="*" element={<NotFoundPage/>}/>
-  </Routes></>;
+  return (
+    <>
+      <Aurora />
+      <Routes>
+        {ComponentGallery && (
+          <Route
+            path="/dev/components"
+            element={
+              <Suspense fallback={<div className="page-loading" role="status">Loading component gallery…</div>}>
+                <ComponentGallery />
+              </Suspense>
+            }
+          />
+        )}
+        <Route element={<GuestOnly />}>
+          <Route element={<AuthLayout />}>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          </Route>
+        </Route>
+        <Route element={<AuthLayout />}>
+          <Route path="/check-email" element={<CheckEmailPage />} />
+          <Route path="/resend-verification" element={<CheckEmailPage />} />
+          <Route path="/verify-email" element={<VerifyEmailPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route path="/mfa" element={<MfaPage />} />
+        </Route>
+        <Route element={<RequireAuth />}>
+          <Route element={<AppLayout />}>
+            <Route index element={<DashboardPage />} />
+            <Route path="account" element={<ProfilePage />} />
+            <Route path="account/security" element={<SecurityPage />} />
+            <Route path="app" element={<RequireWorkspaceRole workspace="patient" />}>
+              <Route index element={<WorkspaceHomePage workspace="patient" />} />
+              <Route path="book" element={<WorkspaceSectionPage />} />
+              <Route path="appointments" element={<WorkspaceSectionPage />} />
+              <Route path="support" element={<WorkspaceSectionPage />} />
+              <Route path="help" element={<WorkspaceSectionPage />} />
+              <Route path="notifications" element={<WorkspaceSectionPage />} />
+            </Route>
+            <Route path="staff" element={<RequireWorkspaceRole workspace="staff" />}>
+              <Route index element={<WorkspaceHomePage workspace="staff" />} />
+              <Route path="appointments" element={<WorkspaceSectionPage />} />
+              <Route path="requests" element={<WorkspaceSectionPage />} />
+              <Route path="escalations" element={<WorkspaceSectionPage />} />
+              <Route path="leads" element={<WorkspaceSectionPage />} />
+              <Route path="knowledge" element={<WorkspaceSectionPage />} />
+            </Route>
+            <Route path="doctor" element={<RequireWorkspaceRole workspace="doctor" />}>
+              <Route index element={<WorkspaceHomePage workspace="doctor" />} />
+              <Route path="appointments" element={<WorkspaceSectionPage />} />
+              <Route path="escalations" element={<WorkspaceSectionPage />} />
+              <Route path="leads" element={<WorkspaceSectionPage />} />
+              <Route path="knowledge" element={<WorkspaceSectionPage />} />
+            </Route>
+            <Route path="admin" element={<RequireWorkspaceRole workspace="admin" />}>
+              <Route index element={<WorkspaceHomePage workspace="admin" />} />
+              <Route path="clinic" element={<WorkspaceSectionPage />} />
+              <Route path="services" element={<WorkspaceSectionPage />} />
+              <Route path="schedules" element={<WorkspaceSectionPage />} />
+              <Route path="users" element={<RequireAdmin />}>
+                <Route index element={<UsersPage />} />
+                <Route path=":id" element={<UserDetailPage />} />
+              </Route>
+              <Route path="roles" element={<WorkspaceSectionPage />} />
+              <Route path="knowledge" element={<WorkspaceSectionPage />} />
+              <Route path="privacy" element={<WorkspaceSectionPage />} />
+              <Route path="launch" element={<WorkspaceSectionPage />} />
+            </Route>
+          </Route>
+        </Route>
+        <Route path="/403" element={<ForbiddenPage />} />
+        <Route path="/404" element={<NotFoundPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </>
+  );
 }

@@ -115,3 +115,17 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass-surface,.day-line { background:var(--glass-solid); } }
 @media (prefers-reduced-transparency:reduce) { .glass-surface,.day-line { background:var(--glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none; } }
 @media (prefers-contrast:more) { .glass-surface,.day-line { background:var(--glass-solid);border-color:var(--ink-mute); } }
+
+
+/* Phase 2 authentication controls */
+.auth-consent { display: grid; gap: 12px; margin: 2px 0 4px; }
+.auth-consent__item { display: flex; align-items: flex-start; gap: 10px; color: var(--text-secondary, #53636b); font-size: 0.875rem; line-height: 1.5; cursor: pointer; }
+.auth-consent__item input { flex: 0 0 auto; width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--color-primary, #087f78); }
+.mfa-code { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(7px, 2vw, 12px); margin: 8px 0 4px; }
+.mfa-code__digit { width: 100%; min-width: 0; height: 58px; border: 1px solid var(--border-strong, #cbd7d8); border-radius: 13px; background: var(--surface-input, rgba(255,255,255,.8)); color: var(--text-primary, #17333a); text-align: center; font: 700 1.35rem/1 inherit; outline: none; }
+.mfa-code__digit:focus-visible { border-color: var(--color-primary, #087f78); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary, #087f78) 20%, transparent); }
+.mfa-code__digit:disabled { opacity: .65; }
+.mfa-resend { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px; margin-top: 14px; color: var(--text-secondary, #53636b); font-size: .875rem; }
+.link-button { border: 0; padding: 0; background: transparent; color: var(--color-primary, #087f78); font: inherit; text-decoration: underline; cursor: pointer; }
+.auth-footnote { margin: 12px 0 0; color: var(--text-muted, #718188); font-size: .75rem; line-height: 1.5; text-align: center; }
+@media (max-width: 420px) { .mfa-code__digit { height: 50px; border-radius: 10px; } }

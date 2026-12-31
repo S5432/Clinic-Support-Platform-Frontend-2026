@@ -7,5 +7,8 @@ interface Window {
     AUTH_MODE?: "body" | "cookie";
     TOKEN_STORAGE?: "memory" | "session";
     REQUEST_TIMEOUT_MS?: string | number;
+    RESEND_COOLDOWN_SECONDS?: string | number;
+    SUPPORT_EMAIL?: string;
+    APP_NAME?: string;
   };
 }

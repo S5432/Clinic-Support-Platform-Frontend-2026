@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import { resendVerification } from "../../../api/auth.js";
 import { env } from "../../../config/env.js";
@@ -15,7 +16,8 @@ import AuthHeading from "../../../components/ui/AuthHeading.jsx";
 import Icon from "../../../components/ui/Icon.jsx";
 
 export default function CheckEmailPage() {
-  useDocumentTitle("Check your email");
+  const { t } = useTranslation();
+  useDocumentTitle(t("auth.checkEmailTitle", "Check your email"));
   const location = useLocation();
   const knownEmail = location.state?.email ?? "";
   const justRegistered = Boolean(location.state?.registered);
@@ -54,7 +56,7 @@ export default function CheckEmailPage() {
       setSent(false);
       setError(err);
       const wait = retryAfterOf(err);
-      if (wait) startCooldown(wait);
+      if (wait || err?.status === 429) startCooldown(wait || env.RESEND_COOLDOWN_SECONDS);
     } finally {
       setSending(false);
     }
@@ -62,26 +64,26 @@ export default function CheckEmailPage() {
 
   return (
     <>
-      <AuthHeading title="Check your email" icon={<Icon name="mail" size={26} />}>
+      <AuthHeading title={t("auth.checkEmailTitle", "Check your email")} icon={<Icon name="mail" size={26} />}>
         {knownEmail ? (
           <>
-            {justRegistered ? "We sent a confirmation link to " : "Your address isn’t verified yet. Open the link we sent to "}
-            <strong>{knownEmail}</strong>. Open it to activate your account.
+            {justRegistered ? t("auth.verificationSentTo", "We sent a confirmation link to ") : t("auth.verificationPending", "Your address isn’t verified yet. Open the link we sent to ")}
+            <strong>{knownEmail}</strong>. {t("auth.verificationActivate", "Open it to activate your account.")}
           </>
         ) : (
-          "Open the confirmation link we emailed you to activate your account. Didn’t get it? Request a new one below."
+          t("auth.checkEmailDescription", "Open the confirmation link we emailed you to activate your account. Didn’t get it? Request a new one below.")
         )}
       </AuthHeading>
 
       {sent && (
-        <Alert tone="success">If that address has an unverified account, a new link is on its way. Check your spam folder too.</Alert>
+        <Alert tone="success">{t("auth.resendVerificationNeutral", "If that address has an unverified account, a new link is on its way. Check your spam folder too.")}</Alert>
       )}
       <ErrorAlert error={error} />
 
       <form className="form" onSubmit={onResend} noValidate>
         {!knownEmail && (
           <TextField
-            label="Email"
+            label={t("auth.email", "Email")}
             type="email"
             autoComplete="email"
             inputMode="email"
@@ -91,13 +93,13 @@ export default function CheckEmailPage() {
           />
         )}
         <Button type="submit" variant="glass" block loading={sending} disabled={cooldown.active}>
-          {cooldown.active ? `Resend available in ${formatDuration(cooldown.remaining)}` : "Resend verification email"}
+          {cooldown.active ? `${t("auth.resendAvailableIn", "Resend available in")} ${formatDuration(cooldown.remaining)}` : t("auth.resendVerification", "Resend verification email")}
         </Button>
       </form>
 
       <p className="auth-switch">
         <Link to="/login" className="link">
-          Back to sign in
+          {t("auth.backToSignIn", "Back to sign in")}
         </Link>
       </p>
     </>
