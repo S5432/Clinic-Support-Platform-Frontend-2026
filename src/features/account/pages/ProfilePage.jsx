@@ -92,7 +92,7 @@ export default function ProfilePage() {
           <ErrorAlert error={formError} />
           <form className="form" onSubmit={onSubmit} noValidate>
             <TextField label={t("account.fullName", "Full name")} name="full_name" autoComplete="name" value={values.full_name} onChange={(event) => change("full_name", event.target.value)} error={errors.full_name} hint={`${values.full_name.trim().length}/${NAME_MAX} ${t("account.characters", "characters")}`} />
-            <TextField label={t("account.phone", "Phone number")} name="phone" type="tel" autoComplete="tel" value={values.phone} onChange={(event) => change("phone", event.target.value)} error={errors.phone} optional hint={t("account.phoneHint", "Include your country code, for example +1 555 010 1234.")} />
+            <TextField label={t("account.phone", "Phone number")} name="phone" type="tel" autoComplete="tel" value={values.phone} onChange={(event) => change("phone", event.target.value)} error={errors.phone} hint={t("account.phoneHint", "Include your country code, for example +1 555 010 1234.")} />
             <SelectField label={t("account.preferredLanguage", "Preferred language")} value={values.preferred_language} onChange={(event) => change("preferred_language", event.target.value)}>
               {LANGUAGES.map(([code, label]) => <option key={code} value={code}>{label}</option>)}
             </SelectField>

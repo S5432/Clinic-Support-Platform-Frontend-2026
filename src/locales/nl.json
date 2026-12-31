@@ -147,5 +147,31 @@
     "newPassword": "Nieuw wachtwoord",
     "updatePassword": "Wachtwoord bijwerken",
     "confirmNewPassword": "Bevestig nieuw wachtwoord"
+  },
+  "booking": {
+    "title": "Afspraak boeken",
+    "subtitle": "Kies een dienst, locatie en beschikbaar tijdstip.",
+    "steps": [
+      "Dienst",
+      "Locatie en arts",
+      "Tijd",
+      "Bevestigen"
+    ],
+    "chooseService": "Kies een dienst",
+    "location": "Klinieklocatie",
+    "doctor": "Arts",
+    "chooseTime": "Kies een beschikbaar tijdstip",
+    "reserveTime": "Tijd reserveren",
+    "confirmBooking": "Afspraak bevestigen",
+    "noServices": "Nog geen boekbare diensten"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "patientSummary": "Afspraakoverzicht",
+    "totalAppointments": "Totaal afspraken",
+    "upcomingVisits": "Komende afspraken",
+    "summaryError": "Het afspraakoverzicht kon niet worden geladen. U kunt nog steeds een afspraak boeken.",
+    "bookAppointment": "Afspraak boeken",
+    "viewAppointments": "Afspraken bekijken"
   }
 }

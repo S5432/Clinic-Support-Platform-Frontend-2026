@@ -147,5 +147,31 @@
     "newPassword": "Nova senha",
     "updatePassword": "Atualizar senha",
     "confirmNewPassword": "Confirme a nova senha"
+  },
+  "booking": {
+    "title": "Agendar uma consulta",
+    "subtitle": "Escolha um serviço, clínica, horário disponível e confirme sua visita.",
+    "steps": [
+      "Serviço",
+      "Clínica e médico",
+      "Horário",
+      "Confirmar"
+    ],
+    "chooseService": "Escolha um serviço",
+    "location": "Local da clínica",
+    "doctor": "Médico",
+    "chooseTime": "Escolha um horário disponível",
+    "reserveTime": "Reservar horário",
+    "confirmBooking": "Confirmar agendamento",
+    "noServices": "Nenhum serviço disponível para agendamento"
+  },
+  "dashboard": {
+    "title": "Painel",
+    "patientSummary": "Resumo de consultas",
+    "totalAppointments": "Total de consultas",
+    "upcomingVisits": "Próximas consultas",
+    "summaryError": "Não foi possível carregar o resumo. Você ainda pode agendar uma consulta.",
+    "bookAppointment": "Agendar consulta",
+    "viewAppointments": "Ver consultas"
   }
 }

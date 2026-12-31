@@ -18,7 +18,7 @@ This plan contains no frontend code. It was checked against the backend code and
 | 0 | Project setup, API client, types, test tools | Backend running locally |
 | 1 | Design system, logo, app shell, navigation | 0 |
 | 2 | Registration, login, MFA, invitations, profile, sessions | 1 |
-| 3 | Patient dashboard, booking, appointments | 2 |
+| 3 | Patient dashboard, booking, appointments (Part 1: booking; Part 2: lifecycle management) | 2 |
 | 4 | Notifications, support, help articles, privacy, action assistant | 3 |
 | 5 | Staff and doctor workspace | 3, 4 |
 | 6 | Admin: clinic setup, services, schedules, calendar | 2 |

@@ -12,7 +12,7 @@ export default defineConfig({
     command: "npm run dev -- --host 127.0.0.1 --port 5174 --strictPort",
     env: { ...process.env, VITE_TOKEN_STORAGE: "session", VITE_RESEND_COOLDOWN_SECONDS: "1" } as Record<string, string>,
     url: "http://127.0.0.1:5174",
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 120_000
   }
 });

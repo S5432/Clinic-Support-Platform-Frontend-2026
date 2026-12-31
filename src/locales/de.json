@@ -147,5 +147,31 @@
     "newPassword": "Neues Passwort",
     "updatePassword": "Passwort aktualisieren",
     "confirmNewPassword": "Neues Passwort bestätigen"
+  },
+  "booking": {
+    "title": "Termin buchen",
+    "subtitle": "Wählen Sie eine Leistung, einen Standort und einen verfügbaren Termin.",
+    "steps": [
+      "Leistung",
+      "Standort und Arzt",
+      "Uhrzeit",
+      "Bestätigen"
+    ],
+    "chooseService": "Leistung auswählen",
+    "location": "Klinikstandort",
+    "doctor": "Arzt",
+    "chooseTime": "Verfügbare Uhrzeit auswählen",
+    "reserveTime": "Zeit reservieren",
+    "confirmBooking": "Termin bestätigen",
+    "noServices": "Noch keine buchbaren Leistungen"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "patientSummary": "Terminübersicht",
+    "totalAppointments": "Termine insgesamt",
+    "upcomingVisits": "Bevorstehende Termine",
+    "summaryError": "Die Terminübersicht konnte nicht geladen werden. Sie können trotzdem einen Termin buchen.",
+    "bookAppointment": "Termin buchen",
+    "viewAppointments": "Termine ansehen"
   }
 }

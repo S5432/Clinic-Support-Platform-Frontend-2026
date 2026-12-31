@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import Aurora from "./components/layout/Aurora.jsx";
 import AuthLayout from "./components/layout/AuthLayout.jsx";
@@ -7,6 +7,7 @@ import { GuestOnly, RequireAdmin, RequireAuth, RequireWorkspaceRole } from "./au
 import ForbiddenPage from "./pages/ForbiddenPage.jsx";
 import WorkspaceHomePage from "./design-system/layout/WorkspaceHomePage.jsx";
 import WorkspaceSectionPage from "./design-system/layout/WorkspaceSectionPage.jsx";
+import ComponentGallery from "./design-system/pages/ComponentGallery.jsx";
 
 const LoginPage = lazy(() => import("./features/auth/pages/LoginPage.jsx"));
 const RegisterPage = lazy(() => import("./features/auth/pages/RegisterPage.jsx"));
@@ -15,9 +16,9 @@ const ResetPasswordPage = lazy(() => import("./features/auth/pages/ResetPassword
 const CheckEmailPage = lazy(() => import("./features/auth/pages/CheckEmailPage.jsx"));
 const VerifyEmailPage = lazy(() => import("./features/auth/pages/VerifyEmailPage.jsx"));
 const MfaPage = lazy(() => import("./features/auth/pages/MfaPage.jsx"));
-const ComponentGallery = import.meta.env.DEV ? lazy(() => import("./design-system/pages/ComponentGallery.jsx")) : null;
 const AcceptInvitationPage = lazy(() => import("./features/auth/pages/AcceptInvitationPage.jsx"));
 const DashboardPage = lazy(() => import("./features/dashboard/DashboardPage.jsx"));
+const BookingPage = lazy(() => import("./features/booking/pages/BookingPage.jsx"));
 const ProfilePage = lazy(() => import("./features/account/pages/ProfilePage.jsx"));
 const SecurityPage = lazy(() => import("./features/account/pages/SecurityPage.jsx"));
 const UsersPage = lazy(() => import("./features/admin/pages/UsersPage.jsx"));
@@ -29,13 +30,11 @@ export default function App() {
     <>
       <Aurora />
       <Routes>
-        {ComponentGallery && (
+        {import.meta.env.DEV && (
           <Route
             path="/dev/components"
             element={
-              <Suspense fallback={<div className="page-loading" role="status">Loading component gallery…</div>}>
-                <ComponentGallery />
-              </Suspense>
+              <ComponentGallery />
             }
           />
         )}
@@ -60,8 +59,9 @@ export default function App() {
             <Route path="account" element={<ProfilePage />} />
             <Route path="account/security" element={<SecurityPage />} />
             <Route path="app" element={<RequireWorkspaceRole workspace="patient" />}>
-              <Route index element={<WorkspaceHomePage workspace="patient" />} />
-              <Route path="book" element={<WorkspaceSectionPage />} />
+              <Route index element={<DashboardPage />} />
+              <Route path="book" element={<BookingPage />} />
+              <Route path="dashboard" element={<DashboardPage />} />
               <Route path="appointments" element={<WorkspaceSectionPage />} />
               <Route path="support" element={<WorkspaceSectionPage />} />
               <Route path="help" element={<WorkspaceSectionPage />} />

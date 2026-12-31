@@ -95,3 +95,7 @@ Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm ru
 - MFA challenge tokens are kept in component memory only. The backend remains authoritative for permissions and role-based MFA restrictions.
 
 Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e` and `npm run build`. Playwright starts its own Vite server at `http://127.0.0.1:5174`; the normal `npm run dev` server remains at port `5173`. Start the backend on port `8001` for `npm run api:types` and live API testing.
+
+
+## Phase 3 Part 1
+The patient dashboard now reads `/dashboard/me`; the booking flow integrates the backend appointment catalog, clinic locations, eligible doctors, weekly availability, temporary holds and booking confirmation. See `docs/PHASE_3_PATIENT_BOOKING.md` for the Part 1/Part 2 boundary and API sequence. Backend API base remains port 8001 in local development.

@@ -30,22 +30,22 @@ Phase 2 is delivered in two parts: **Part 1** covers registration, verification,
 | 2 | POST | `/auth/verify-email` |
 | 2 | GET | `/users/me` |
 | 2 | PATCH | `/users/me` |
-| 3 | POST | `/appointments` |
-| 3 | GET | `/appointments/cancellation-requests` |
-| 3 | POST | `/appointments/holds` |
-| 3 | DELETE | `/appointments/holds/{hold_id}` |
-| 3 | GET | `/appointments/reschedule-requests` |
-| 3 | POST | `/appointments/{appointment_id}/cancel` |
-| 3 | GET | `/appointments/{appointment_id}/cancellation-eligibility` |
-| 3 | POST | `/appointments/{appointment_id}/cancellation-requests` |
-| 3 | GET | `/appointments/{appointment_id}/history` |
-| 3 | POST | `/appointments/{appointment_id}/reschedule` |
-| 3 | GET | `/appointments/{appointment_id}/reschedule-eligibility` |
-| 3 | GET | `/appointments/{appointment_id}/reschedule-history` |
-| 3 | POST | `/appointments/{appointment_id}/reschedule-requests` |
-| 3 | GET | `/clinic/catalog/appointment-catalog` |
+| 3.1 | POST | `/appointments` |
+| 3.2 | GET | `/appointments/cancellation-requests` |
+| 3.1 | POST | `/appointments/holds` |
+| 3.1 | DELETE | `/appointments/holds/{hold_id}` |
+| 3.2 | GET | `/appointments/reschedule-requests` |
+| 3.2 | POST | `/appointments/{appointment_id}/cancel` |
+| 3.2 | GET | `/appointments/{appointment_id}/cancellation-eligibility` |
+| 3.2 | POST | `/appointments/{appointment_id}/cancellation-requests` |
+| 3.2 | GET | `/appointments/{appointment_id}/history` |
+| 3.2 | POST | `/appointments/{appointment_id}/reschedule` |
+| 3.2 | GET | `/appointments/{appointment_id}/reschedule-eligibility` |
+| 3.2 | GET | `/appointments/{appointment_id}/reschedule-history` |
+| 3.2 | POST | `/appointments/{appointment_id}/reschedule-requests` |
+| 3.1 | GET | `/clinic/catalog/appointment-catalog` |
 | 3 | PATCH | `/clinic/doctors/{user_id}/eligibility` |
-| 3 | GET | `/clinic/scheduling/availability` |
+| 3.1 | GET | `/clinic/scheduling/availability` |
 | 4 | GET | `/ai/tools` |
 | 4 | POST | `/ai/tools/execute` |
 | 4 | GET | `/escalations/mine` |
@@ -66,12 +66,12 @@ Phase 2 is delivered in two parts: **Part 1** covers registration, verification,
 | 4 | POST | `/notifications/{notification_id}/read` |
 | 4 | GET | `/privacy/requests` |
 | 4 | POST | `/privacy/requests` |
-| 5 | GET | `/appointments` |
+| 3.2 | GET | `/appointments` |
 | 5 | POST | `/appointments/cancellation-requests/{request_id}/approve` |
 | 5 | POST | `/appointments/cancellation-requests/{request_id}/reject` |
 | 5 | POST | `/appointments/reschedule-requests/{request_id}/approve` |
 | 5 | POST | `/appointments/reschedule-requests/{request_id}/reject` |
-| 5 | GET | `/appointments/{appointment_id}` |
+| 3.2 | GET | `/appointments/{appointment_id}` |
 | 5 | POST | `/appointments/{appointment_id}/approve` |
 | 5 | POST | `/appointments/{appointment_id}/check-in` |
 | 5 | POST | `/appointments/{appointment_id}/complete` |
@@ -79,7 +79,7 @@ Phase 2 is delivered in two parts: **Part 1** covers registration, verification,
 | 5 | POST | `/appointments/{appointment_id}/reassign-doctor` |
 | 5 | POST | `/appointments/{appointment_id}/reject` |
 | 5 | POST | `/appointments/{appointment_id}/staff-reschedule` |
-| 5 | GET | `/dashboard/me` |
+| 3.1 | GET | `/dashboard/me` |
 | 5 | GET | `/escalations` |
 | 5 | POST | `/escalations/{escalation_id}/assign` |
 | 5 | POST | `/escalations/{escalation_id}/claim` |
@@ -212,3 +212,8 @@ Phase 2 is delivered in two parts: **Part 1** covers registration, verification,
 | 8 | GET | `/launch/training` |
 | 8 | POST | `/launch/training` |
 | 8 | PATCH | `/launch/training/{record_id}` |
+
+
+## Phase 3 split
+- **Part 1:** patient dashboard, appointment catalog, availability, temporary holds and booking confirmation.
+- **Part 2:** patient appointment listing/detail, history, cancellation and rescheduling eligibility/actions/late requests.

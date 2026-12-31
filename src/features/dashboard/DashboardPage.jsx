@@ -1,9 +1,11 @@
 import { Link, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../../auth/AuthContext.jsx";
 import { FEATURES } from "../../config/features.js";
 import { listUsers } from "../../api/adminUsers.js";
 import { getReadiness } from "../../api/health.js";
+import { getPatientDashboard } from "../../api/booking.js";
 import { adminKeys } from "../admin/queries.js";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle.js";
 import { firstName, formatDate, formatNumber } from "../../utils/format.js";
@@ -87,16 +89,34 @@ function SystemStatus() {
 }
 
 export default function DashboardPage() {
-  useDocumentTitle("Dashboard");
+  const { t } = useTranslation();
+  useDocumentTitle(t("dashboard.title", "Dashboard"));
   const { user, isAdmin: isAdminRole } = useAuth();
   const { pathname } = useLocation();
   const workspace = getActiveWorkspace(pathname, user);
-  const isAdmin = isAdminRole && FEATURES.adminUsers; // admin widgets arrive in phase 2
+  const isAdmin = isAdminRole && FEATURES.adminUsers;
+  const patientDashboard = useQuery({
+    queryKey: ["patient-dashboard"],
+    queryFn: ({ signal }) => getPatientDashboard(signal),
+    enabled: workspace === "patient",
+    staleTime: 30_000,
+  });
+  const patientMetrics = patientDashboard.data?.metrics || {};
 
   return (
     <>
       <PageHeader title={`Welcome back, ${firstName(user)}`} description="Here’s where things stand." />
-      <DayLine title={workspace === "admin" ? "Clinic day" : workspace === "doctor" ? "Your appointments today" : workspace === "staff" ? "Assigned team day" : "Your upcoming visits"} />
+      {workspace === "patient" ? (
+        <>
+          <section className="stats" aria-label={t("dashboard.patientSummary", "Patient appointment summary")}>
+            <div className="glass stat"><span className="stat__value">{patientDashboard.isPending ? "—" : patientMetrics.appointments?.total ?? 0}</span><span className="stat__label">{t("dashboard.totalAppointments", "Total appointments")}</span></div>
+            <div className="glass stat"><span className="stat__value">{patientDashboard.isPending ? "—" : patientMetrics.appointments?.upcoming ?? 0}</span><span className="stat__label">{t("dashboard.upcomingVisits", "Upcoming visits")}</span></div>
+          </section>
+          {patientDashboard.isError && <Alert tone="warning">{t("dashboard.summaryError", "Couldn’t load your appointment summary. You can still book a visit.")}</Alert>}
+          <div className="form__actions"><ButtonLink to="/app/book" icon={<Icon name="grid" size={17} />}>{t("dashboard.bookAppointment", "Book an appointment")}</ButtonLink><ButtonLink to="/app/appointments" variant="glass">{t("dashboard.viewAppointments", "View appointments")}</ButtonLink></div>
+        </>
+      ) : <DayLine title={workspace === "admin" ? "Clinic day" : workspace === "doctor" ? "Your appointments today" : "Assigned team day"} />}
+
 
       {isAdmin && (
         <section aria-label="User statistics" className="stats">

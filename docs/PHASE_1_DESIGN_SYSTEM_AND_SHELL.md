@@ -56,3 +56,9 @@ The owner reported two Playwright failures after the Phase 1 run. This Phase 2 P
 - The existing WCAG 2.1 AA browser tests remain enabled; no axe rules were disabled or excluded.
 
 Re-run `npm run test:e2e` locally to verify these regression fixes in the owner's browser environment.
+
+
+### Regression fixes carried into Phase 3
+- The development component gallery is eagerly loaded only in development and its Playwright web server is always started fresh to avoid stale-server reuse.
+- Profile phone input keeps the accessible label exactly “Phone number”; optionality is communicated by helper text instead of changing the label.
+- Invitation preview accepts the backend response body and a conventional `data` envelope for API gateway compatibility.

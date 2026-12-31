@@ -147,5 +147,31 @@
     "newPassword": "Contraseña nueva",
     "updatePassword": "Actualizar contraseña",
     "confirmNewPassword": "Confirma la nueva contraseña"
+  },
+  "booking": {
+    "title": "Reservar una cita",
+    "subtitle": "Elija un servicio, una clínica y una hora disponible.",
+    "steps": [
+      "Servicio",
+      "Clínica y médico",
+      "Hora",
+      "Confirmar"
+    ],
+    "chooseService": "Elegir un servicio",
+    "location": "Ubicación de la clínica",
+    "doctor": "Médico",
+    "chooseTime": "Elegir una hora disponible",
+    "reserveTime": "Reservar horario",
+    "confirmBooking": "Confirmar cita",
+    "noServices": "Todavía no hay servicios disponibles"
+  },
+  "dashboard": {
+    "title": "Panel",
+    "patientSummary": "Resumen de citas",
+    "totalAppointments": "Citas totales",
+    "upcomingVisits": "Próximas visitas",
+    "summaryError": "No se pudo cargar el resumen. Aún puede reservar una cita.",
+    "bookAppointment": "Reservar una cita",
+    "viewAppointments": "Ver citas"
   }
 }
