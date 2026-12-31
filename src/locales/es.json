@@ -1,0 +1,9 @@
+{
+  "common": {
+    "appName": "CareLingua",
+    "loading": "Cargando",
+    "retry": "Intentar de nuevo",
+    "offline": "Parece que no tienes conexión.",
+    "unknownError": "Algo salió mal."
+  }
+}

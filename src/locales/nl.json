@@ -1,0 +1,9 @@
+{
+  "common": {
+    "appName": "CareLingua",
+    "loading": "Laden",
+    "retry": "Opnieuw proberen",
+    "offline": "Je lijkt offline te zijn.",
+    "unknownError": "Er is iets misgegaan."
+  }
+}

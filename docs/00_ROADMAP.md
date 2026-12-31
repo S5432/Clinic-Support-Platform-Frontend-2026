@@ -1,0 +1,76 @@
+# CareLingua frontend: implementation roadmap
+
+`CareLingua` is a working product name for the Multilingual Clinic Support Platform. Change it before launch if you prefer another, and check that the name is free to use.
+
+This plan contains no frontend code. It was checked against the backend code and the OpenAPI document generated from it (208 operations on 172 paths).
+
+## Read in this order
+| File | What it covers |
+|---|---|
+| `01_DESIGN_SYSTEM.md` | Colors, type, glass style, logo, icons, buttons, motion, dashboard layout |
+| `02_BACKEND_GAPS.md` | Backend problems that block or limit screens. **Read before Phase 0** |
+| `PHASE_0` to `PHASE_9` | The build, one file per phase |
+| `API_COVERAGE.md` | Every backend operation and the phase that handles it |
+
+## Phases
+| Phase | Delivers | Depends on |
+|---|---|---|
+| 0 | Project setup, API client, types, test tools | Backend running locally |
+| 1 | Design system, logo, app shell, navigation | 0 |
+| 2 | Registration, login, MFA, invitations, profile, sessions | 1 |
+| 3 | Patient dashboard, booking, appointments | 2 |
+| 4 | Notifications, support, help articles, privacy, action assistant | 3 |
+| 5 | Staff and doctor workspace | 3, 4 |
+| 6 | Admin: clinic setup, services, schedules, calendar | 2 |
+| 7 | Admin: users, roles, knowledge, privacy governance | 6 |
+| 8 | Admin: controlled launch console | 7 |
+| 9 | Accessibility, performance, security, QA, deployment | All |
+
+Booking (Phase 3) needs clinic data. Until Phase 6 exists, create that data through `/docs` or a seed script.
+
+## Current delivery status
+
+- Phase 0 foundation scaffolding is implemented in the current source archive.
+- The pre-existing JSX authentication and admin-RBAC template is retained. New foundation modules use strict TypeScript settings; legacy JSX migration is incremental and remains a follow-up rather than a claim that the entire existing UI is already TypeScript.
+- Phase 0 still requires local dependency installation, typecheck, lint, unit, build and Playwright verification before it can be marked complete.
+
+## Stack
+| Need | Choice |
+|---|---|
+| Build | React, TypeScript (strict), Vite |
+| Routing | React Router |
+| Server data | TanStack Query |
+| Tables | TanStack Table |
+| Forms | React Hook Form, Zod |
+| Styling | Tailwind CSS with CSS variables as design tokens |
+| Accessible primitives | Radix UI |
+| Animation | Motion (formerly Framer Motion) |
+| Icons | lucide-react |
+| Charts | Recharts |
+| Languages | i18next (`en`, `pt-BR`, `de`, `nl`, `es`) |
+| API types | openapi-typescript |
+| Tests | Vitest, Testing Library, MSW, Playwright, axe |
+
+Use current stable versions and commit the lockfile.
+
+## Folder structure
+```text
+frontend/src/
+  app/            router, providers, route guards
+  design-system/  tokens, glass surfaces, buttons, inputs, dialogs, logo
+  lib/            api client, auth, i18n, dates, errors
+  features/       auth, booking, appointments, notifications, support,
+                  staff, clinic-admin, governance, launch
+  locales/        en, pt-BR, de, nl, es
+  test/           mocks, factories
+```
+Each feature folder holds its own `api`, `components`, `pages` and `schemas`.
+
+## Rules for every phase
+1. The server decides permissions and business rules. Hiding a button is only for usability.
+2. Every screen handles loading, empty, error, `401`, `403`, `404`, `409`, `422`, `429` and offline.
+3. Show success only after the server confirms it.
+4. No tokens or health data in logs, URLs, analytics or localStorage.
+5. All text comes from translation files.
+6. Use synthetic data only in development and tests.
+7. A phase is finished when its "Done when" list passes. Then start the next.

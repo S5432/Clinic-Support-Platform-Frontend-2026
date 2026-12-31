@@ -1,0 +1,9 @@
+{
+  "common": {
+    "appName": "CareLingua",
+    "loading": "Wird geladen",
+    "retry": "Erneut versuchen",
+    "offline": "Du bist offenbar offline.",
+    "unknownError": "Etwas ist schiefgelaufen."
+  }
+}
