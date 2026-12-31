@@ -3,8 +3,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import "@fontsource-variable/manrope";
-import "@fontsource-variable/fraunces";
+import "@fontsource-variable/figtree";
+import "@fontsource-variable/source-serif-4";
 
 import "./styles/tokens.css";
 import "./styles/base.css";
@@ -12,6 +12,7 @@ import "./styles/glass.css";
 import "./styles/components.css";
 import "./styles/layout.css";
 import "./styles/pages.css";
+import "./styles/phase1.css";
 
 import App from "./App.jsx";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";

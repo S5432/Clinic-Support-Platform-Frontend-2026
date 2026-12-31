@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 330" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Care and conversation</title><desc id="desc">An abstract clinic calendar and two overlapping speech bubbles in teal and aqua.</desc>
+  <circle cx="126" cy="154" r="112" fill="#BFE9E4" opacity=".48"/><circle cx="402" cy="180" r="92" fill="#99A2FF" opacity=".13"/>
+  <path d="M153 51h186a22 22 0 0 1 22 22v133a22 22 0 0 1-22 22H153a22 22 0 0 1-22-22V73a22 22 0 0 1 22-22Z" fill="#fff" stroke="#B8D9D8" stroke-width="2"/>
+  <path d="M131 91h230" stroke="#B8D9D8" stroke-width="2"/><path d="M180 42v27M312 42v27" stroke="#0B7275" stroke-width="8" stroke-linecap="round"/>
+  <rect x="169" y="117" width="54" height="45" rx="10" fill="#E6F5F3"/><rect x="239" y="117" width="54" height="45" rx="10" fill="#E6F5F3"/><rect x="309" y="117" width="27" height="45" rx="9" fill="#E6F5F3"/>
+  <path d="M185 139l9 9 16-19" stroke="#0B7275" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M169 180h130" stroke="#BFE9E4" stroke-width="8" stroke-linecap="round"/><path d="M169 199h82" stroke="#BFE9E4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M80 225c0-25 20-45 45-45h70c25 0 45 20 45 45s-20 45-45 45h-36l-31 25 6-25c-31-5-54-23-54-45Z" fill="#0B7275"/>
+  <path d="M282 246c0-23 19-42 42-42h82c23 0 42 19 42 42s-19 42-42 42h-28l-25 22 4-22h-33c-23 0-42-19-42-42Z" fill="#BFE9E4" stroke="#0B7275" stroke-width="2"/>
+  <path d="M142 223h43M163 202v43" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M337 239h30M352 224v30" stroke="#0B7275" stroke-width="6" stroke-linecap="round"/>
+</svg>

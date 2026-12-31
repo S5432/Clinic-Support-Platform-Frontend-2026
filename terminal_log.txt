@@ -1,0 +1,200 @@
+PS D:\Company_Projects_For_Sales\Projects_For_Demo\Clinic-Support-Platform-Frontend-2026> npm i                          
+
+added 5 packages, removed 2 packages, and audited 472 packages in 41s
+
+164 packages are looking for funding
+  run `npm fund` for details
+
+8 vulnerabilities (3 moderate, 3 high, 2 critical)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+PS D:\Company_Projects_For_Sales\Projects_For_Demo\Clinic-Support-Platform-Frontend-2026> npm run dev      
+
+> carelingua-clinic-frontend@1.0.0 dev
+> vite --host 0.0.0.0
+
+7:21:20 pm [vite] (client) Re-optimizing dependencies because lockfile has changed
+
+  VITE v6.4.6  ready in 3022 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: http://10.219.93.82:5173/
+  ➜  Network: http://192.168.0.1:5173/
+  ➜  press h + enter to show help
+PS D:\Company_Projects_For_Sales\Projects_For_Demo\Clinic-Support-Platform-Frontend-2026> npm run lint
+
+> carelingua-clinic-frontend@1.0.0 lint
+> eslint src
+
+PS D:\Company_Projects_For_Sales\Projects_For_Demo\Clinic-Support-Platform-Frontend-2026> npm run typecheck
+
+> carelingua-clinic-frontend@1.0.0 typecheck
+> tsc -b
+
+PS D:\Company_Projects_For_Sales\Projects_For_Demo\Clinic-Support-Platform-Frontend-2026> npm test
+   
+> carelingua-clinic-frontend@1.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 D:/Company_Projects_For_Sales/Projects_For_Demo/Clinic-Support-Platform-Frontend-2026
+
+ ✓ src/features/admin/listParams.test.js (4 tests) 18ms
+ ✓ src/design-system/navigation/workspaces.test.js (4 tests) 19ms
+ ✓ src/api/client.test.js (20 tests) 141ms
+ ✓ src/utils/navigation.test.js (5 tests) 22ms
+ ✓ src/design-system/components/Modal.test.jsx (1 test) 155ms
+
+ Test Files  5 passed (5)
+      Tests  34 passed (34)
+   Start at  19:29:19
+   Duration  28.78s (transform 553ms, setup 33.09s, collect 2.97s, tests 356ms, environment 90.21s, prepare 5.41s)
+
+PS D:\Company_Projects_For_Sales\Projects_For_Demo\Clinic-Support-Platform-Frontend-2026> npm run test:e2e
+
+> carelingua-clinic-frontend@1.0.0 test:e2e
+> playwright test
+
+
+Running 7 tests using 7 workers
+
+  ✓  1 [chromium] › e2e\foundation.spec.ts:3:1 › application shell responds on the configured development origin (8.3s)
+  ✓  2 [chromium] › e2e\phase1-accessibility.spec.ts:68:1 › reduced motion preference is respected (8.2s)
+  ✘  3 [chromium] › e2e\phase1-accessibility.spec.ts:18:1 › authenticated app shell has no WCAG 2.1 AA accessibility violations (12.2s)
+  ✓  4 [chromium] › e2e\phase1-accessibility.spec.ts:77:1 › users with multiple roles can switch workspaces (9.1s)
+  ✓  5 [chromium] › e2e\phase1-accessibility.spec.ts:52:1 › mobile navigation opens, traps focus and closes with Escape (10.3s)
+  ✓  6 [chromium] › e2e\phase1-accessibility.spec.ts:39:1 › role-aware app shell fits 360, 768 and 1440 px and supports long German labels (12.2s)
+  ✘  7 [chromium] › e2e\phase1-accessibility.spec.ts:30:1 › development component gallery has no WCAG 2.1 AA accessibility violations (11.9s)
+
+
+  1) [chromium] › e2e\phase1-accessibility.spec.ts:18:1 › authenticated app shell has no WCAG 2.1 AA accessibility violations 
+
+    Error: light theme
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 60
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+    +     "help": "Elements must have their visible text as part of their accessible name",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+    +     "id": "label-content-name-mismatch",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button type=\"button\" class=\"topbar__search\" aria-label=\"Search (coming soon)\" disabled=\"\">",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".topbar__search",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button type=\"button\" class=\"topbar__user\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Account menu\"><span class=\"avatar\" aria-hidden=\"true\" style=\"width: 34px; height: 34px; font-size: 13px;\">SP</span></button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".topbar__user",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "wcag21a",
+    +       "wcag253",
+    +       "EN-301-549",
+    +       "EN-9.2.5.3",
+    +       "RGAAv4",
+    +       "RGAA-6.1.5",
+    +     ],
+    +   },
+    + ]
+
+      24 |     await page.evaluate((value) => document.documentElement.setAttribute("data-theme", value), theme);
+      25 |     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    > 26 |     expect(results.violations, `${theme} theme`).toEqual([]);
+         |                                                  ^
+      27 |   }
+      28 | });
+      29 |
+        at D:\Company_Projects_For_Sales\Projects_For_Demo\Clinic-Support-Platform-Frontend-2026\e2e\phase1-accessibility.spec.ts:26:50
+
+    Error Context: test-results\phase1-accessibility-authe-9cc13-AA-accessibility-violations-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase1-accessibility-authe-9cc13-AA-accessibility-violations-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase1-accessibility-authe-9cc13-AA-accessibility-violations-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e\phase1-accessibility.spec.ts:30:1 › development component gallery has no WCAG 2.1 AA accessibility violations 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Design system gallery' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Design system gallery' }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Design system gallery' })
+
+
+      32 |   await page.setViewportSize({ width: 1440, height: 1100 });
+      33 |   await page.goto("/dev/components");
+    > 34 |   await expect(page.getByRole("heading", { name: "Design system gallery" })).toBeVisible();
+         |                                                                              ^
+      35 |   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+      36 |   expect(results.violations).toEqual([]);
+      37 | });
+        at D:\Company_Projects_For_Sales\Projects_For_Demo\Clinic-Support-Platform-Frontend-2026\e2e\phase1-accessibility.spec.ts:34:78
+
+    Error Context: test-results\phase1-accessibility-devel-0698e-AA-accessibility-violations-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\phase1-accessibility-devel-0698e-AA-accessibility-violations-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\phase1-accessibility-devel-0698e-AA-accessibility-violations-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › e2e\phase1-accessibility.spec.ts:18:1 › authenticated app shell has no WCAG 2.1 AA accessibility violations 
+    [chromium] › e2e\phase1-accessibility.spec.ts:30:1 › development component gallery has no WCAG 2.1 AA accessibility violations 
+  5 passed (20.7s)
+PS D:\Company_Projects_For_Sales\Projects_For_Demo\Clinic-Support-Platform-Frontend-2026> 

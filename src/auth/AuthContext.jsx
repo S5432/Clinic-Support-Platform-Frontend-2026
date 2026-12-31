@@ -59,7 +59,7 @@ export function AuthProvider({ children }) {
       status: state.status,
       user: state.user,
       isAuthenticated: state.status === "authenticated",
-      isAdmin: Boolean(state.user?.roles?.includes("admin")), // display only - the server enforces permissions
+      isAdmin: Boolean(state.user?.is_admin || state.user?.roles?.some((role) => ["admin", "super_admin"].includes(String(typeof role === "string" ? role : role?.name ?? role?.code ?? role?.role_name ?? role?.role ?? "").toLowerCase()))), // display only - the server enforces permissions
       bootError: state.bootError,
       sessionExpired: state.sessionExpired,
       signedOut: state.signedOut,

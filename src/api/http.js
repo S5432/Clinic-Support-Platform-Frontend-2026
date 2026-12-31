@@ -1,5 +1,5 @@
 import { env } from "../config/env.js";
-import { i18n } from "../i18n.js";
+import { i18n } from "../i18n.ts";
 import { createApiClient } from "./client.js";
 import { createTokenStore } from "./tokenStore.js";
 

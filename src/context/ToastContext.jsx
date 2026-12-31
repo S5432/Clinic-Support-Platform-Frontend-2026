@@ -1,9 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Icon from "../components/ui/Icon.jsx";
+import Toast from "../design-system/components/Toast.jsx";
 
 const ToastContext = createContext(null);
-const ICONS = { success: "check-circle", error: "alert", info: "info" };
 
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
@@ -45,18 +44,7 @@ export function ToastProvider({ children }) {
       {children}
       {createPortal(
         <div className="toasts" role="region" aria-label="Notifications" aria-live="polite">
-          {toasts.map((t) => (
-            <div key={t.id} className={`toast toast--${t.tone}`} role={t.tone === "error" ? "alert" : "status"}>
-              <Icon name={ICONS[t.tone]} size={20} className="toast__icon" />
-              <div className="toast__body">
-                <p className="toast__title">{t.title}</p>
-                {t.message && <p className="toast__message">{t.message}</p>}
-              </div>
-              <button type="button" className="icon-btn icon-btn--sm" onClick={() => dismiss(t.id)} aria-label="Dismiss notification">
-                <Icon name="x" size={16} />
-              </button>
-            </div>
-          ))}
+          {toasts.map((t) => <Toast key={t.id} tone={t.tone} title={t.title} message={t.message} onDismiss={() => dismiss(t.id)} />)}
         </div>,
         document.body,
       )}

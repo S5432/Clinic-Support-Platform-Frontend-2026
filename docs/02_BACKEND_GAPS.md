@@ -39,7 +39,7 @@ Notifications, escalations, knowledge, leads, calendar, privacy and dashboard ro
 
 ## 10. Configuration to check
 - `EMAIL_VERIFICATION_LINK_TARGET` is `api` in `.env.example`. Set it to `frontend`.
-- `.env.example` uses API port `8000`; Docker Compose defaults and the frontend guide use `8001`. Pick one.
+- Local frontend development and OpenAPI generation use backend port `8001` by default (`BACKEND_PROXY_TARGET` / `OPENAPI_SCHEMA_URL` can override it).
 - Email links need these frontend routes: `/verify-email`, `/reset-password`, `/accept-invitation`. The guide's route list omits the last one.
 
 ## 11. Calendar OAuth returns to the API

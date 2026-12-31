@@ -64,7 +64,7 @@ export default function Modal({ open, onClose, title, description, children, foo
     >
       <div
         ref={panelRef}
-        className={`modal glass glass--solid modal--${tone}`}
+        className={`modal glass glass--dialog modal--${tone}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

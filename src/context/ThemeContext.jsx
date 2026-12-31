@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
-const STORAGE_KEY = "sv.theme"; // "light" | "dark"; absent = follow the system
+const STORAGE_KEY = "carelingua.theme"; // "light" | "dark"; absent = follow the system
 const ThemeContext = createContext(null);
 const QUERY = "(prefers-color-scheme: dark)";
 
@@ -28,7 +28,7 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", resolved);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", resolved === "dark" ? "#0A111F" : "#E8EDF3");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", resolved === "dark" ? "#081C23" : "#EEF5F6");
   }, [resolved]);
 
   const setPreference = useCallback((next) => {

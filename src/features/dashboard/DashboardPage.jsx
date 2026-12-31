@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../auth/AuthContext.jsx";
 import { FEATURES } from "../../config/features.js";
@@ -14,6 +14,8 @@ import Skeleton from "../../components/ui/Skeleton.jsx";
 import Alert from "../../components/ui/Alert.jsx";
 import Icon from "../../components/ui/Icon.jsx";
 import { ButtonLink } from "../../components/ui/Button.jsx";
+import DayLine from "../../design-system/components/DayLine.jsx";
+import { getActiveWorkspace } from "../../design-system/navigation/workspaces.js";
 
 // Each tile asks the list endpoint for one row and reads `total` - no extra backend endpoint needed.
 const TILES = [
@@ -87,11 +89,14 @@ function SystemStatus() {
 export default function DashboardPage() {
   useDocumentTitle("Dashboard");
   const { user, isAdmin: isAdminRole } = useAuth();
+  const { pathname } = useLocation();
+  const workspace = getActiveWorkspace(pathname, user);
   const isAdmin = isAdminRole && FEATURES.adminUsers; // admin widgets arrive in phase 2
 
   return (
     <>
       <PageHeader title={`Welcome back, ${firstName(user)}`} description="Here’s where things stand." />
+      <DayLine title={workspace === "admin" ? "Clinic day" : workspace === "doctor" ? "Your appointments today" : workspace === "staff" ? "Assigned team day" : "Your upcoming visits"} />
 
       {isAdmin && (
         <section aria-label="User statistics" className="stats">

@@ -6,15 +6,7 @@
 //  - request timeout + network failure mapped to ApiError codes (TIMEOUT / NETWORK_ERROR)
 
 export class ApiError extends Error {
-  constructor({
-    status = 0,
-    code = "UNKNOWN_ERROR",
-    message = "Request failed",
-    requestId = null,
-    details = null,
-    retryAfter = null,
-    body = null,
-  }) {
+  constructor({ status = 0, code = "UNKNOWN_ERROR", message = "Request failed", requestId = null, details = null, retryAfter = null, body = null }) {
     super(message);
     this.name = "ApiError";
     this.status = status;
@@ -77,28 +69,12 @@ export function createApiClient({
   locale = "en",
   authMode = "body",
 }) {
-  // const doFetch = fetchImpl ?? ((...args) => globalThis.fetch(...args));
-  // let onSessionExpired = () => {};
-  // let refreshing = null; // single-flight guard
-
   const doFetch = fetchImpl ?? ((...args) => globalThis.fetch(...args));
-
   let onSessionExpired = () => {};
   let refreshing = null; // single-flight refresh guard
-  let csrfToken = null; // cached CSRF token for cookie-based authentication
+  let csrfToken = null; // cached CSRF token for this API client instance
 
-  async function send(
-    path,
-    {
-      method = "GET",
-      body,
-      query,
-      token,
-      signal,
-      idempotencyKey,
-      csrf = false,
-    } = {},
-  ) {
+  async function send(path, { method = "GET", body, query, token, signal, idempotencyKey, csrf = false } = {}) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     const onExternalAbort = () => controller.abort();
@@ -128,15 +104,9 @@ export function createApiClient({
       if (err instanceof ApiError) throw err;
       if (err?.name === "AbortError") {
         if (signal?.aborted) throw err; // cancelled by the caller (e.g. React Query) - not an error to show
-        throw new ApiError({
-          code: "TIMEOUT",
-          message: "The request took too long.",
-        });
+        throw new ApiError({ code: "TIMEOUT", message: "The request took too long." });
       }
-      throw new ApiError({
-        code: "NETWORK_ERROR",
-        message: "Cannot reach the server.",
-      });
+      throw new ApiError({ code: "NETWORK_ERROR", message: "Cannot reach the server." });
     } finally {
       clearTimeout(timer);
       signal?.removeEventListener("abort", onExternalAbort);
@@ -147,24 +117,14 @@ export function createApiClient({
     if (csrfToken) return csrfToken;
     const result = await send("/auth/csrf", { method: "GET" });
     csrfToken = result?.csrf_token ?? result?.token ?? null;
-    if (!csrfToken)
-      throw new ApiError({
-        code: "CSRF_TOKEN_MISSING",
-        message: "The server did not provide a CSRF token.",
-      });
+    if (!csrfToken) throw new ApiError({ code: "CSRF_TOKEN_MISSING", message: "The server did not provide a CSRF token." });
     return csrfToken;
   }
 
   function refreshTokens() {
     const current = tokenStore?.get?.();
     if (authMode !== "cookie" && !current?.refresh) {
-      return Promise.reject(
-        new ApiError({
-          status: 401,
-          code: "INVALID_TOKEN",
-          message: "Not signed in.",
-        }),
-      );
+      return Promise.reject(new ApiError({ status: 401, code: "INVALID_TOKEN", message: "Not signed in." }));
     }
     if (!refreshing) {
       refreshing = (async () => {
@@ -172,17 +132,12 @@ export function createApiClient({
           if (authMode === "cookie") await loadCsrfToken();
           const pair = await send("/auth/refresh", {
             method: "POST",
-            ...(authMode === "cookie"
-              ? { csrf: true }
-              : { body: { refresh_token: current.refresh } }),
+            ...(authMode === "cookie" ? { csrf: true } : { body: { refresh_token: current.refresh } }),
           });
           if (authMode === "body") tokenStore.set(pair);
         } catch (err) {
           // Only a server-side rejection ends the session. A network blip or a 429/5xx must NOT sign the user out.
-          if (
-            err instanceof ApiError &&
-            (err.code === "INVALID_REFRESH_TOKEN" || err.status === 401)
-          ) {
+          if (err instanceof ApiError && (err.code === "INVALID_REFRESH_TOKEN" || err.status === 401)) {
             tokenStore?.clear?.();
             csrfToken = null;
             onSessionExpired();
@@ -207,28 +162,17 @@ export function createApiClient({
   async function request(path, options = {}, retried = false) {
     const { auth = true, ...requestOptions } = options;
     if (auth) await ensureFreshAccess();
-    if (
-      authMode === "cookie" &&
-      !["GET", "HEAD", "OPTIONS"].includes(requestOptions.method ?? "GET")
-    ) {
+    if (authMode === "cookie" && !["GET", "HEAD", "OPTIONS"].includes(requestOptions.method ?? "GET")) {
       await loadCsrfToken();
     }
     try {
       return await send(path, {
         ...requestOptions,
-        csrf:
-          authMode === "cookie" &&
-          !["GET", "HEAD", "OPTIONS"].includes(requestOptions.method ?? "GET"),
+        csrf: authMode === "cookie" && !["GET", "HEAD", "OPTIONS"].includes(requestOptions.method ?? "GET"),
         token: auth && authMode === "body" ? tokenStore?.get?.()?.access : null,
       });
     } catch (err) {
-      if (
-        auth &&
-        !retried &&
-        err instanceof ApiError &&
-        err.code === "INVALID_TOKEN" &&
-        (authMode === "cookie" || tokenStore?.hasRefresh?.())
-      ) {
+      if (auth && !retried && err instanceof ApiError && err.code === "INVALID_TOKEN" && (authMode === "cookie" || tokenStore?.hasRefresh?.())) {
         await refreshTokens(); // all concurrent callers share ONE refresh
         return request(path, options, true); // retry exactly once
       }
@@ -239,13 +183,10 @@ export function createApiClient({
   return {
     request,
     get: (path, options) => request(path, { ...options, method: "GET" }),
-    post: (path, body, options) =>
-      request(path, { ...options, method: "POST", body }),
-    patch: (path, body, options) =>
-      request(path, { ...options, method: "PATCH", body }),
+    post: (path, body, options) => request(path, { ...options, method: "POST", body }),
+    patch: (path, body, options) => request(path, { ...options, method: "PATCH", body }),
     delete: (path, options) => request(path, { ...options, method: "DELETE" }),
-    put: (path, body, options) =>
-      request(path, { ...options, method: "PUT", body }),
+    put: (path, body, options) => request(path, { ...options, method: "PUT", body }),
     refreshTokens,
     setSessionExpiredHandler(fn) {
       onSessionExpired = typeof fn === "function" ? fn : () => {};

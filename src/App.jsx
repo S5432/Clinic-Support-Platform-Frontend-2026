@@ -3,9 +3,10 @@ import { Route, Routes } from "react-router-dom";
 import Aurora from "./components/layout/Aurora.jsx";
 import AuthLayout from "./components/layout/AuthLayout.jsx";
 import AppLayout from "./components/layout/AppLayout.jsx";
-import { GuestOnly, RequireAdmin, RequireAuth } from "./auth/guards.jsx";
+import { GuestOnly, RequireAdmin, RequireAuth, RequireWorkspaceRole } from "./auth/guards.jsx";
+import WorkspaceHomePage from "./design-system/layout/WorkspaceHomePage.jsx";
+import WorkspaceSectionPage from "./design-system/layout/WorkspaceSectionPage.jsx";
 
-// Route-level code splitting: each screen is downloaded only when it is first opened.
 const LoginPage = lazy(() => import("./features/auth/pages/LoginPage.jsx"));
 const RegisterPage = lazy(() => import("./features/auth/pages/RegisterPage.jsx"));
 const ForgotPasswordPage = lazy(() => import("./features/auth/pages/ForgotPasswordPage.jsx"));
@@ -18,43 +19,21 @@ const SecurityPage = lazy(() => import("./features/account/pages/SecurityPage.js
 const UsersPage = lazy(() => import("./features/admin/pages/UsersPage.jsx"));
 const UserDetailPage = lazy(() => import("./features/admin/pages/UserDetailPage.jsx"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage.jsx"));
+const ForbiddenPage = lazy(() => import("./pages/ForbiddenPage.jsx"));
+const ComponentGallery = import.meta.env.DEV ? lazy(() => import("./design-system/pages/ComponentGallery.jsx")) : null;
 
 export default function App() {
-  return (
-    <>
-      <Aurora />
-      <Routes>
-        {/* Signed-out only */}
-        <Route element={<GuestOnly />}>
-          <Route element={<AuthLayout />}>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          </Route>
-        </Route>
-
-        {/* Reachable from emailed links whether or not you are signed in */}
-        <Route element={<AuthLayout />}>
-          <Route path="/check-email" element={<CheckEmailPage />} />
-          <Route path="/verify-email" element={<VerifyEmailPage />} />
-          <Route path="/reset-password" element={<ResetPasswordPage />} />
-        </Route>
-
-        {/* Signed-in */}
-        <Route element={<RequireAuth />}>
-          <Route element={<AppLayout />}>
-            <Route index element={<DashboardPage />} />
-            <Route path="/account" element={<ProfilePage />} />
-            <Route path="/account/security" element={<SecurityPage />} />
-            <Route element={<RequireAdmin />}>
-              <Route path="/admin/users" element={<UsersPage />} />
-              <Route path="/admin/users/:id" element={<UserDetailPage />} />
-            </Route>
-          </Route>
-        </Route>
-
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </>
-  );
+  return <><Aurora/><Routes>
+    <Route element={<GuestOnly/>}><Route element={<AuthLayout/>}><Route path="/login" element={<LoginPage/>}/><Route path="/register" element={<RegisterPage/>}/><Route path="/forgot-password" element={<ForgotPasswordPage/>}/></Route></Route>
+    <Route element={<AuthLayout/>}><Route path="/check-email" element={<CheckEmailPage/>}/><Route path="/verify-email" element={<VerifyEmailPage/>}/><Route path="/reset-password" element={<ResetPasswordPage/>}/></Route>
+    <Route element={<RequireAuth/>}><Route element={<AppLayout/>}>
+      <Route index element={<DashboardPage/>}/><Route path="account" element={<ProfilePage/>}/><Route path="account/security" element={<SecurityPage/>}/>
+      <Route path="app" element={<RequireWorkspaceRole workspace="patient"/>}><Route index element={<WorkspaceHomePage workspace="patient"/>}/><Route path="book" element={<WorkspaceSectionPage/>}/><Route path="appointments" element={<WorkspaceSectionPage/>}/><Route path="support" element={<WorkspaceSectionPage/>}/><Route path="help" element={<WorkspaceSectionPage/>}/><Route path="notifications" element={<WorkspaceSectionPage/>}/></Route>
+      <Route path="staff" element={<RequireWorkspaceRole workspace="staff"/>}><Route index element={<WorkspaceHomePage workspace="staff"/>}/><Route path="appointments" element={<WorkspaceSectionPage/>}/><Route path="requests" element={<WorkspaceSectionPage/>}/><Route path="escalations" element={<WorkspaceSectionPage/>}/><Route path="leads" element={<WorkspaceSectionPage/>}/><Route path="knowledge" element={<WorkspaceSectionPage/>}/></Route>
+      <Route path="doctor" element={<RequireWorkspaceRole workspace="doctor"/>}><Route index element={<WorkspaceHomePage workspace="doctor"/>}/><Route path="appointments" element={<WorkspaceSectionPage/>}/><Route path="escalations" element={<WorkspaceSectionPage/>}/><Route path="leads" element={<WorkspaceSectionPage/>}/><Route path="knowledge" element={<WorkspaceSectionPage/>}/></Route>
+      <Route path="admin" element={<RequireWorkspaceRole workspace="admin"/>}><Route index element={<WorkspaceHomePage workspace="admin"/>}/><Route path="clinic" element={<WorkspaceSectionPage/>}/><Route path="services" element={<WorkspaceSectionPage/>}/><Route path="schedules" element={<WorkspaceSectionPage/>}/><Route path="users" element={<RequireAdmin/>}><Route index element={<UsersPage/>}/><Route path=":id" element={<UserDetailPage/>}/></Route><Route path="roles" element={<WorkspaceSectionPage/>}/><Route path="knowledge" element={<WorkspaceSectionPage/>}/><Route path="privacy" element={<WorkspaceSectionPage/>}/><Route path="launch" element={<WorkspaceSectionPage/>}/></Route>
+      {ComponentGallery && <Route path="dev/components" element={<ComponentGallery/>}/>}
+    </Route></Route>
+    <Route path="403" element={<ForbiddenPage/>}/><Route path="404" element={<NotFoundPage/>}/><Route path="*" element={<NotFoundPage/>}/>
+  </Routes></>;
 }
