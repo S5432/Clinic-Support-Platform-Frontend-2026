@@ -81,7 +81,8 @@
     "launch": "Lançamento",
     "account": "Conta",
     "security": "Segurança",
-    "administration": "Administração"
+    "administration": "Administração",
+    "notificationPreferences": "Preferências de notificação"
   },
   "status": {
     "held": "Reservado",
@@ -168,5 +169,72 @@
     "summaryError": "Não foi possível carregar o resumo. Você ainda pode agendar uma consulta.",
     "bookAppointment": "Agendar consulta",
     "viewAppointments": "Ver consultas"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "description": "Atualizações sobre suas consultas e o suporte da clínica.",
+    "markAllRead": "Marcar todas como lidas",
+    "markRead": "Marcar como lida",
+    "unread": "Não lida",
+    "emptyTitle": "Tudo em dia",
+    "emptyDescription": "Novas atualizações da clínica aparecerão aqui.",
+    "noUnread": "Não há notificações não lidas.",
+    "readError": "Não foi possível marcar esta notificação como lida.",
+    "updated": "Notificações atualizadas",
+    "allRead": "Todas as notificações foram marcadas como lidas."
+  },
+  "notificationPreferences": {
+    "title": "Preferências de notificação",
+    "description": "Escolha quais atualizações da clínica deseja receber e seu idioma preferido.",
+    "email_enabled": "Notificações por e-mail",
+    "in_app_enabled": "Notificações no aplicativo",
+    "appointment_updates": "Atualizações de consultas",
+    "reminders_enabled": "Lembretes de consultas",
+    "language": "Idioma das notificações",
+    "saved": "Suas preferências foram atualizadas."
+  },
+  "support": {
+    "title": "Suporte da clínica",
+    "description": "Entre em contato com a equipe da clínica e acompanhe suas solicitações.",
+    "emergencyTitle": "Não use em emergências",
+    "emergencyDescription": "Este formulário não é monitorado para emergências. Se precisar de ajuda médica urgente, ligue para os serviços de emergência locais.",
+    "contactTitle": "Entre em contato com a clínica",
+    "category": "Categoria",
+    "subject": "Assunto",
+    "message": "Como podemos ajudar?",
+    "priority": "Prioridade",
+    "priorityNormal": "Normal",
+    "priorityHigh": "Alta",
+    "priorityUrgent": "Urgente",
+    "appointmentId": "ID da consulta",
+    "appointmentIdHint": "Informe o ID da consulta se a solicitação estiver relacionada a uma visita específica.",
+    "send": "Enviar solicitação",
+    "yourCases": "Suas solicitações",
+    "noCases": "Nenhuma solicitação ainda",
+    "noCasesDescription": "As solicitações enviadas à clínica aparecerão aqui.",
+    "sentTitle": "Solicitação enviada",
+    "sentDescription": "Sua solicitação foi enviada à clínica.",
+    "sendError": "Não foi possível enviar a solicitação",
+    "required": "Escolha uma categoria.",
+    "subjectError": "Digite um assunto entre 4 e 160 caracteres.",
+    "messageError": "Digite uma mensagem entre 10 e 2.000 caracteres.",
+    "caseId": "Caso",
+    "resolution": "Atualização da clínica",
+    "categories": {
+      "appointment": "Consulta",
+      "billing": "Cobrança",
+      "technical": "Suporte técnico",
+      "records": "Prontuários",
+      "access": "Acesso à conta",
+      "other": "Outro"
+    },
+    "status": {
+      "open": "Aberto",
+      "assigned": "Atribuído",
+      "in_progress": "Em andamento",
+      "resolved": "Resolvido",
+      "closed": "Fechado"
+    },
+    "appointmentIdError": "Digite um ID de consulta válido."
   }
 }

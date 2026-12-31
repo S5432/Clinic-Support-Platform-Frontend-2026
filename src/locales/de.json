@@ -81,7 +81,8 @@
     "launch": "Start",
     "account": "Konto",
     "security": "Sicherheit",
-    "administration": "Verwaltung"
+    "administration": "Verwaltung",
+    "notificationPreferences": "Benachrichtigungen"
   },
   "status": {
     "held": "Vorgemerkt",
@@ -168,5 +169,72 @@
     "summaryError": "Die Terminübersicht konnte nicht geladen werden. Sie können trotzdem einen Termin buchen.",
     "bookAppointment": "Termin buchen",
     "viewAppointments": "Termine ansehen"
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "description": "Aktuelles zu Ihren Terminen und zum Klinik-Support.",
+    "markAllRead": "Alle als gelesen markieren",
+    "markRead": "Als gelesen markieren",
+    "unread": "Ungelesen",
+    "emptyTitle": "Alles auf dem neuesten Stand",
+    "emptyDescription": "Neue Klinik-Updates erscheinen hier.",
+    "noUnread": "Es gibt keine ungelesenen Benachrichtigungen.",
+    "readError": "Diese Benachrichtigung konnte nicht als gelesen markiert werden.",
+    "updated": "Benachrichtigungen aktualisiert",
+    "allRead": "Alle Benachrichtigungen sind als gelesen markiert."
+  },
+  "notificationPreferences": {
+    "title": "Benachrichtigungseinstellungen",
+    "description": "Wählen Sie Klinik-Updates und Ihre bevorzugte Sprache.",
+    "email_enabled": "E-Mail-Benachrichtigungen",
+    "in_app_enabled": "In-App-Benachrichtigungen",
+    "appointment_updates": "Terminaktualisierungen",
+    "reminders_enabled": "Terminerinnerungen",
+    "language": "Sprache der Benachrichtigungen",
+    "saved": "Ihre Einstellungen wurden aktualisiert."
+  },
+  "support": {
+    "title": "Klinik-Support",
+    "description": "Kontaktieren Sie das Klinikteam und verfolgen Sie Ihre Anfragen.",
+    "emergencyTitle": "Nicht für Notfälle",
+    "emergencyDescription": "Dieses Formular ist nicht für Notfälle vorgesehen. Rufen Sie bei dringender medizinischer Hilfe den örtlichen Notdienst.",
+    "contactTitle": "Klinik kontaktieren",
+    "category": "Kategorie",
+    "subject": "Betreff",
+    "message": "Wie können wir helfen?",
+    "priority": "Priorität",
+    "priorityNormal": "Normal",
+    "priorityHigh": "Hoch",
+    "priorityUrgent": "Dringend",
+    "appointmentId": "Termin-ID",
+    "appointmentIdHint": "Fügen Sie eine Termin-ID hinzu, wenn die Anfrage einen bestimmten Besuch betrifft.",
+    "send": "Anfrage senden",
+    "yourCases": "Ihre Supportanfragen",
+    "noCases": "Noch keine Supportanfragen",
+    "noCasesDescription": "Ihre Anfragen an die Klinik erscheinen hier.",
+    "sentTitle": "Anfrage gesendet",
+    "sentDescription": "Ihre Supportanfrage wurde an die Klinik übermittelt.",
+    "sendError": "Anfrage konnte nicht gesendet werden",
+    "required": "Bitte wählen Sie eine Kategorie.",
+    "subjectError": "Geben Sie einen Betreff mit 4 bis 160 Zeichen ein.",
+    "messageError": "Geben Sie eine Nachricht mit 10 bis 2.000 Zeichen ein.",
+    "caseId": "Fall",
+    "resolution": "Klinik-Update",
+    "categories": {
+      "appointment": "Termin",
+      "billing": "Abrechnung",
+      "technical": "Technischer Support",
+      "records": "Medizinische Unterlagen",
+      "access": "Kontozugriff",
+      "other": "Sonstiges"
+    },
+    "status": {
+      "open": "Offen",
+      "assigned": "Zugewiesen",
+      "in_progress": "In Bearbeitung",
+      "resolved": "Gelöst",
+      "closed": "Geschlossen"
+    },
+    "appointmentIdError": "Geben Sie eine gültige Termin-ID ein."
   }
 }

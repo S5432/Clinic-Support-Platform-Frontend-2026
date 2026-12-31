@@ -81,7 +81,8 @@
     "launch": "Lancering",
     "account": "Account",
     "security": "Beveiliging",
-    "administration": "Beheer"
+    "administration": "Beheer",
+    "notificationPreferences": "Meldingsinstellingen"
   },
   "status": {
     "held": "Gereserveerd",
@@ -168,5 +169,72 @@
     "summaryError": "Het afspraakoverzicht kon niet worden geladen. U kunt nog steeds een afspraak boeken.",
     "bookAppointment": "Afspraak boeken",
     "viewAppointments": "Afspraken bekijken"
+  },
+  "notifications": {
+    "title": "Meldingen",
+    "description": "Updates over uw afspraken en kliniekondersteuning.",
+    "markAllRead": "Alles als gelezen markeren",
+    "markRead": "Markeren als gelezen",
+    "unread": "Ongelezen",
+    "emptyTitle": "U bent helemaal bij",
+    "emptyDescription": "Nieuwe updates van de kliniek verschijnen hier.",
+    "noUnread": "Er zijn geen ongelezen meldingen.",
+    "readError": "Deze melding kon niet als gelezen worden gemarkeerd.",
+    "updated": "Meldingen bijgewerkt",
+    "allRead": "Alle meldingen zijn als gelezen gemarkeerd."
+  },
+  "notificationPreferences": {
+    "title": "Meldingsvoorkeuren",
+    "description": "Kies welke updates u ontvangt en uw voorkeurstaal.",
+    "email_enabled": "E-mailmeldingen",
+    "in_app_enabled": "Meldingen in de app",
+    "appointment_updates": "Afspraakupdates",
+    "reminders_enabled": "Afspraakherinneringen",
+    "language": "Taal van meldingen",
+    "saved": "Uw meldingsvoorkeuren zijn bijgewerkt."
+  },
+  "support": {
+    "title": "Kliniekondersteuning",
+    "description": "Neem contact op met het kliniekteam en volg uw verzoeken.",
+    "emergencyTitle": "Niet voor noodgevallen",
+    "emergencyDescription": "Dit formulier wordt niet bewaakt voor noodgevallen. Bel bij dringende medische hulp de lokale hulpdiensten.",
+    "contactTitle": "Neem contact op met de kliniek",
+    "category": "Categorie",
+    "subject": "Onderwerp",
+    "message": "Waarmee kunnen we helpen?",
+    "priority": "Prioriteit",
+    "priorityNormal": "Normaal",
+    "priorityHigh": "Hoog",
+    "priorityUrgent": "Dringend",
+    "appointmentId": "Afspraak-ID",
+    "appointmentIdHint": "Voeg een afspraak-ID toe als uw verzoek over een specifiek bezoek gaat.",
+    "send": "Verzoek verzenden",
+    "yourCases": "Uw ondersteuningsverzoeken",
+    "noCases": "Nog geen verzoeken",
+    "noCasesDescription": "Verzoeken aan de kliniek verschijnen hier.",
+    "sentTitle": "Verzoek verzonden",
+    "sentDescription": "Uw verzoek is naar de kliniek gestuurd.",
+    "sendError": "Verzoek kon niet worden verzonden",
+    "required": "Kies een categorie.",
+    "subjectError": "Voer een onderwerp van 4 tot 160 tekens in.",
+    "messageError": "Voer een bericht van 10 tot 2.000 tekens in.",
+    "caseId": "Zaak",
+    "resolution": "Update van de kliniek",
+    "categories": {
+      "appointment": "Afspraak",
+      "billing": "Facturering",
+      "technical": "Technische ondersteuning",
+      "records": "Medische dossiers",
+      "access": "Accounttoegang",
+      "other": "Overig"
+    },
+    "status": {
+      "open": "Open",
+      "assigned": "Toegewezen",
+      "in_progress": "In behandeling",
+      "resolved": "Opgelost",
+      "closed": "Gesloten"
+    },
+    "appointmentIdError": "Voer een geldige afspraak-ID in."
   }
 }

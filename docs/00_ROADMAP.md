@@ -15,18 +15,18 @@ This plan contains no frontend code. It was checked against the backend code and
 
 ## Phases
 
-| Phase | Delivers                                                                                 | Depends on              |
-| ----- | ---------------------------------------------------------------------------------------- | ----------------------- |
-| 0     | Project setup, API client, types, test tools                                             | Backend running locally |
-| 1     | Design system, logo, app shell, navigation                                               | 0                       |
-| 2     | Registration, login, MFA, invitations, profile, sessions                                 | 1                       |
-| 3     | Patient dashboard, booking, appointments (Part 1: booking; Part 2: lifecycle management) | 2                       |
-| 4     | Notifications, support, help articles, privacy, action assistant                         | 3                       |
-| 5     | Staff and doctor workspace                                                               | 3, 4                    |
-| 6     | Admin: clinic setup, services, schedules, calendar                                       | 2                       |
-| 7     | Admin: users, roles, knowledge, privacy governance                                       | 6                       |
-| 8     | Admin: controlled launch console                                                         | 7                       |
-| 9     | Accessibility, performance, security, QA, deployment                                     | All                     |
+| Phase | Delivers                                                                                               | Depends on              |
+| ----- | ------------------------------------------------------------------------------------------------------ | ----------------------- |
+| 0     | Project setup, API client, types, test tools                                                           | Backend running locally |
+| 1     | Design system, logo, app shell, navigation                                                             | 0                       |
+| 2     | Registration, login, MFA, invitations, profile, sessions                                               | 1                       |
+| 3     | Patient dashboard, booking, appointments (Part 1: booking; Part 2: lifecycle management)               | 2                       |
+| 4     | Notifications and patient support (Part 1); help articles, privacy, memory and guided actions (Part 2) | 3                       |
+| 5     | Staff and doctor workspace                                                                             | 3, 4                    |
+| 6     | Admin: clinic setup, services, schedules, calendar                                                     | 2                       |
+| 7     | Admin: users, roles, knowledge, privacy governance                                                     | 6                       |
+| 8     | Admin: controlled launch console                                                                       | 7                       |
+| 9     | Accessibility, performance, security, QA, deployment                                                   | All                     |
 
 Booking (Phase 3) needs clinic data. Until Phase 6 exists, create that data through `/docs` or a seed script.
 
@@ -37,6 +37,7 @@ Booking (Phase 3) needs clinic data. Until Phase 6 exists, create that data thro
 - Phase 2 is split into Part 1 (public registration and authentication flows) and Part 2 (invitations and authenticated account/security management). Both parts are implemented in this source archive. The owner reported Part 1 lint, typecheck, unit tests and build passing; five E2E failures are addressed in this archive but require owner rerun. Part 2 verification is pending.
 - The pre-existing JSX authentication and admin-RBAC template is retained. New foundation modules use strict TypeScript settings; legacy JSX migration is incremental and remains a follow-up rather than a claim that the entire existing UI is already TypeScript.
 - Phase 0 still requires local dependency installation, typecheck, lint, unit-test and build verification before it can be marked complete.
+- Phase 4 Part 1 is implemented: patient notifications, unread polling, notification preferences, support-case submission and patient case tracking. Phase 4 Part 2 (help, privacy, memory and guided actions) remains pending owner verification of Part 1.
 - Phase 3 Part 1 and Part 2 are implemented in this archive. The patient dashboard route is explicitly bound to the patient workspace, invitation preview responses are normalized across common API envelopes, and late-cancellation reason labels are explicit. The recurring Playwright suite and `test:e2e` command were removed at the owner’s request; run lint, typecheck, unit tests and production build for local verification.
 
 ## Stack

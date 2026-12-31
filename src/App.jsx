@@ -46,6 +46,16 @@ const AppointmentsPage = lazy(
 const AppointmentDetailPage = lazy(
   () => import("./features/appointments/pages/AppointmentDetailPage.jsx"),
 );
+const NotificationsPage = lazy(
+  () => import("./features/notifications/pages/NotificationsPage.jsx"),
+);
+const NotificationPreferencesPage = lazy(
+  () =>
+    import("./features/notifications/pages/NotificationPreferencesPage.jsx"),
+);
+const SupportPage = lazy(
+  () => import("./features/support/pages/SupportPage.jsx"),
+);
 const ProfilePage = lazy(
   () => import("./features/account/pages/ProfilePage.jsx"),
 );
@@ -101,9 +111,13 @@ export default function App() {
                 path="appointments/:id"
                 element={<AppointmentDetailPage />}
               />
-              <Route path="support" element={<WorkspaceSectionPage />} />
+              <Route path="support" element={<SupportPage />} />
               <Route path="help" element={<WorkspaceSectionPage />} />
-              <Route path="notifications" element={<WorkspaceSectionPage />} />
+              <Route path="notifications" element={<NotificationsPage />} />
+              <Route
+                path="profile/notifications"
+                element={<NotificationPreferencesPage />}
+              />
             </Route>
             <Route
               path="staff"

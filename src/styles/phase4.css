@@ -1,0 +1,154 @@
+/* Phase 4 Part 1: patient notifications and support */
+.topbar__notification-link {
+  position: relative;
+  display: inline-flex;
+  text-decoration: none;
+  color: inherit;
+}
+.topbar__notification-count {
+  position: absolute;
+  right: -3px;
+  top: -4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: white;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+.phase4-list {
+  display: grid;
+  gap: 0.8rem;
+}
+.phase4-notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.phase4-notification__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent);
+}
+.phase4-notification__body {
+  min-width: 0;
+  flex: 1;
+}
+.phase4-notification__heading,
+.phase4-case__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.phase4-notification__heading h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+.phase4-notification__body p,
+.phase4-case p {
+  margin: 0.45rem 0;
+  color: var(--muted);
+}
+.phase4-notification__body time,
+.phase4-case__meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.phase4-notification.is-read {
+  opacity: 0.78;
+}
+.phase4-footnote {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.phase4-preferences__options {
+  display: grid;
+  margin-bottom: 1.25rem;
+}
+.phase4-preference {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.phase4-preference span {
+  display: grid;
+  gap: 0.25rem;
+}
+.phase4-preference small {
+  color: var(--muted);
+}
+.phase4-preference input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--accent);
+}
+.phase4-support-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+  align-items: start;
+}
+.phase4-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.2rem;
+  font-size: 1.05rem;
+}
+.phase4-support-cases > h2 {
+  font-size: 1.05rem;
+  margin: 0.25rem 0 1rem;
+}
+.phase4-case__top strong {
+  font-size: 0.95rem;
+}
+.phase4-case__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin: 0.8rem 0;
+}
+.phase4-case .alert {
+  margin-top: 0.8rem;
+}
+.phase4-textarea {
+  width: 100%;
+  min-height: 125px;
+  resize: vertical;
+}
+@media (max-width: 900px) {
+  .phase4-support-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .phase4-notification {
+    flex-wrap: wrap;
+  }
+  .phase4-notification__body {
+    flex-basis: calc(100% - 56px);
+  }
+  .phase4-notification > .btn {
+    margin-left: 56px;
+  }
+}

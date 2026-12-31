@@ -15,6 +15,7 @@ import {
   LogOut,
   UserRound as AccountIcon,
   ShieldCheck as SecurityIcon,
+  Bell as BellIcon,
 } from "lucide-react";
 
 function NavList({ items, onNavigate }) {
@@ -86,6 +87,12 @@ export default function Sidebar({ open, onClose }) {
                     to: "/account/security",
                     labelKey: "nav.security",
                     icon: SecurityIcon,
+                    end: true,
+                  },
+                  {
+                    to: "/app/profile/notifications",
+                    labelKey: "nav.notificationPreferences",
+                    icon: BellIcon,
                     end: true,
                   },
                 ]

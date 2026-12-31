@@ -217,3 +217,7 @@ Phase 2 is delivered in two parts: **Part 1** covers registration, verification,
 
 - **Part 1:** patient dashboard, appointment catalog, availability, temporary holds and booking confirmation.
 - **Part 2:** patient appointment listing/detail, history, cancellation and rescheduling eligibility/actions/late requests.
+
+### Phase 4 Part 1 implementation note
+
+Patient support case creation is submitted through `POST /ai/tools/execute` with `tool_name: "escalate_to_human"`; the patient case list is `GET /escalations/mine`. Notification routes and preference routes are connected in the Phase 4 Part 1 frontend.

@@ -2,6 +2,13 @@
 
 **Goal:** patients stay informed, get human help and control their data.
 
+## Delivery split
+
+- **Part 1:** notifications, notification preferences, patient support case creation and tracking.
+- **Part 2:** help articles/search, privacy requests, patient memory controls and guided actions.
+
+See `PHASE_4_PART_1_IMPLEMENTATION.md` for the current implementation details. Part 2 is intentionally not included in the Part 1 archive.
+
 ## Screens
 
 | Route                         | Content                                                    | Endpoints                                                    |
@@ -29,5 +36,7 @@ Unread updates, case creation, sanitization, memory off by default, confirmation
 
 ## Done when
 
-- [ ] A patient can raise a case and follow its status.
-- [ ] Optimistic updates are used only for "mark as read".
+- [x] A patient can raise a case and follow its status (Part 1 implementation; owner verification pending).
+- [x] Optimistic updates are used only for "mark as read".
+
+Part 1 implementation status is tracked in `PHASE_4_PART_1_IMPLEMENTATION.md`. Help, privacy, memory and guided actions remain in Part 2.

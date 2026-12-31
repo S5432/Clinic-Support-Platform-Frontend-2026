@@ -84,7 +84,8 @@
     "launch": "Launch",
     "account": "Account",
     "security": "Security",
-    "administration": "Administration"
+    "administration": "Administration",
+    "notificationPreferences": "Notification settings"
   },
   "status": {
     "held": "Held",
@@ -390,5 +391,72 @@
       "no_show": "no show",
       "expired": "expired"
     }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "description": "Updates about your appointments and clinic support.",
+    "markAllRead": "Mark all as read",
+    "markRead": "Mark read",
+    "unread": "Unread",
+    "emptyTitle": "You’re all caught up",
+    "emptyDescription": "New clinic updates will appear here.",
+    "noUnread": "There are no unread notifications.",
+    "readError": "Could not mark this notification as read.",
+    "updated": "Notifications updated",
+    "allRead": "All notifications are marked as read."
+  },
+  "notificationPreferences": {
+    "title": "Notification preferences",
+    "description": "Choose which clinic updates you receive and your preferred language.",
+    "email_enabled": "Email notifications",
+    "in_app_enabled": "In-app notifications",
+    "appointment_updates": "Appointment updates",
+    "reminders_enabled": "Appointment reminders",
+    "language": "Notification language",
+    "saved": "Your notification preferences have been updated."
+  },
+  "support": {
+    "title": "Clinic support",
+    "description": "Contact the clinic team and follow the progress of your requests.",
+    "emergencyTitle": "Not for emergencies",
+    "emergencyDescription": "This form is not monitored for emergencies. If you need urgent medical help, call your local emergency services.",
+    "contactTitle": "Contact the clinic",
+    "category": "Category",
+    "subject": "Subject",
+    "message": "How can we help?",
+    "priority": "Priority",
+    "priorityNormal": "Normal",
+    "priorityHigh": "High",
+    "priorityUrgent": "Urgent",
+    "appointmentId": "Appointment ID",
+    "appointmentIdHint": "Add an appointment ID if this request relates to a specific visit.",
+    "send": "Send request",
+    "yourCases": "Your support requests",
+    "noCases": "No support requests yet",
+    "noCasesDescription": "Requests you send to the clinic will appear here.",
+    "sentTitle": "Request sent",
+    "sentDescription": "Your support request was submitted to the clinic.",
+    "sendError": "Could not send request",
+    "required": "Please choose a category.",
+    "subjectError": "Enter a subject between 4 and 160 characters.",
+    "messageError": "Enter a message between 10 and 2,000 characters.",
+    "caseId": "Case",
+    "resolution": "Clinic update",
+    "categories": {
+      "appointment": "Appointment",
+      "billing": "Billing",
+      "technical": "Technical support",
+      "records": "Medical records",
+      "access": "Account access",
+      "other": "Other"
+    },
+    "status": {
+      "open": "Open",
+      "assigned": "Assigned",
+      "in_progress": "In progress",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "appointmentIdError": "Enter a valid appointment ID."
   }
 }

@@ -7,7 +7,8 @@ CareLingua is the working product name used by the frontend roadmap. Confirm the
 - **Phase 0 — Foundation:** implemented; owner-reported local checks included build, lint, TypeScript, unit tests and browser checks.
 - **Phase 1 — Design system and app shell:** implemented. The owner reported lint, typecheck, 34/34 unit tests, API type generation and production build passing.
 - **Phase 2 — Authentication and account:** Part 1 and Part 2 are implemented.
-- **Phase 3 — Patient booking and appointment management:** Parts 1 and 2 are implemented.
+- **Phase 3 — Patient booking and appointment management:** Parts 1 and 2 are implemented; owner-reported lint, typecheck, 34/34 unit tests, production build and Prettier checks passed.
+- **Phase 4 — Notifications and patient support:** Part 1 implemented in this archive; local verification pending. Part 2 remains pending.
 
 Read `docs/00_ROADMAP.md`, `docs/01_DESIGN_SYSTEM.md`, `docs/PHASE_1_DESIGN_SYSTEM_AND_SHELL.md` and `docs/API_COVERAGE.md` for the implementation plan.
 
@@ -47,6 +48,7 @@ npm install
 npm run lint
 npm run typecheck
 npm test
+npm run format
 npm run build
 npm run api:types
 ```
@@ -96,3 +98,9 @@ The patient dashboard now reads `/dashboard/me`; the booking flow integrates the
 ## Phase 3 Part 2 — patient appointment management
 
 This delivery adds patient upcoming/past/all appointment views, appointment detail and history, eligibility-gated cancellation and rescheduling, and late requests that remain pending staff review. See `docs/PHASE_3_PART_2_IMPLEMENTATION.md` and `docs/PHASE_3_PATIENT_BOOKING.md`.
+
+## Phase 4 Part 1 — patient notifications and support
+
+This delivery adds the patient notification inbox, a visible-tab unread-count refresh every 60 seconds, mark-one/read-all actions, notification preferences and patient support-case creation/tracking. Support requests use the permission-gated `escalate_to_human` tool through `POST /ai/tools/execute`; the patient case list comes from `GET /escalations/mine`. The support form displays an emergency warning and does not promise a response time.
+
+Phase 4 Part 2 is intentionally not included: help article retrieval/search, privacy requests, patient memory controls and guided AI actions. See `docs/PHASE_4_PART_1_IMPLEMENTATION.md`.

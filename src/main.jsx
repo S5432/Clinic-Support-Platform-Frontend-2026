@@ -14,6 +14,7 @@ import "./styles/layout.css";
 import "./styles/pages.css";
 import "./styles/phase1.css";
 import "./styles/phase3.css";
+import "./styles/phase4.css";
 
 import App from "./App.jsx";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
