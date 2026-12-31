@@ -4,6 +4,7 @@ import Aurora from "./components/layout/Aurora.jsx";
 import AuthLayout from "./components/layout/AuthLayout.jsx";
 import AppLayout from "./components/layout/AppLayout.jsx";
 import { GuestOnly, RequireAdmin, RequireAuth, RequireWorkspaceRole } from "./auth/guards.jsx";
+import ForbiddenPage from "./pages/ForbiddenPage.jsx";
 import WorkspaceHomePage from "./design-system/layout/WorkspaceHomePage.jsx";
 import WorkspaceSectionPage from "./design-system/layout/WorkspaceSectionPage.jsx";
 
@@ -14,14 +15,14 @@ const ResetPasswordPage = lazy(() => import("./features/auth/pages/ResetPassword
 const CheckEmailPage = lazy(() => import("./features/auth/pages/CheckEmailPage.jsx"));
 const VerifyEmailPage = lazy(() => import("./features/auth/pages/VerifyEmailPage.jsx"));
 const MfaPage = lazy(() => import("./features/auth/pages/MfaPage.jsx"));
+const ComponentGallery = import.meta.env.DEV ? lazy(() => import("./design-system/pages/ComponentGallery.jsx")) : null;
+const AcceptInvitationPage = lazy(() => import("./features/auth/pages/AcceptInvitationPage.jsx"));
 const DashboardPage = lazy(() => import("./features/dashboard/DashboardPage.jsx"));
 const ProfilePage = lazy(() => import("./features/account/pages/ProfilePage.jsx"));
 const SecurityPage = lazy(() => import("./features/account/pages/SecurityPage.jsx"));
 const UsersPage = lazy(() => import("./features/admin/pages/UsersPage.jsx"));
 const UserDetailPage = lazy(() => import("./features/admin/pages/UserDetailPage.jsx"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage.jsx"));
-const ForbiddenPage = lazy(() => import("./pages/ForbiddenPage.jsx"));
-const ComponentGallery = import.meta.env.DEV ? lazy(() => import("./design-system/pages/ComponentGallery.jsx")) : null;
 
 export default function App() {
   return (
@@ -51,6 +52,7 @@ export default function App() {
           <Route path="/verify-email" element={<VerifyEmailPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/mfa" element={<MfaPage />} />
+          <Route path="/accept-invitation" element={<AcceptInvitationPage />} />
         </Route>
         <Route element={<RequireAuth />}>
           <Route element={<AppLayout />}>

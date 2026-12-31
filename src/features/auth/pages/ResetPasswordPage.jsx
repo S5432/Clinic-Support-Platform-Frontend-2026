@@ -94,7 +94,7 @@ export default function ResetPasswordPage() {
           <PasswordStrength password={values.password} />
         </div>
         <PasswordField
-          label={t("auth.confirmPassword", "Confirm new password")}
+          label={t("auth.confirmNewPassword", "Confirm new password")}
           name="confirm-password"
           autoComplete="new-password"
           value={values.confirm}

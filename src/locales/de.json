@@ -145,6 +145,7 @@
     "requestNewReset": "Neuen Link anfordern",
     "resetDescription": "Sie werden überall abgemeldet und müssen sich erneut anmelden.",
     "newPassword": "Neues Passwort",
-    "updatePassword": "Passwort aktualisieren"
+    "updatePassword": "Passwort aktualisieren",
+    "confirmNewPassword": "Neues Passwort bestätigen"
   }
 }

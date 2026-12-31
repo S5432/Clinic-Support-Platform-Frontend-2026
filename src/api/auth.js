@@ -34,6 +34,15 @@ export async function verifyMfa(mfaToken, code) {
 export const resendMfa = (mfaToken) =>
   http.post("/auth/mfa/resend", { mfa_token: mfaToken }, { auth: false });
 
+export const startMfaEnable = (password) =>
+  http.post("/auth/mfa/enable", { password });
+
+export const confirmMfaEnable = (mfaToken, code) =>
+  http.post("/auth/mfa/enable/confirm", { mfa_token: mfaToken, code });
+
+export const disableMfa = (password) =>
+  http.post("/auth/mfa/disable", { password });
+
 export const resendVerification = (email) =>
   http.post("/auth/resend-verification", { email: email.trim() }, { auth: false });
 

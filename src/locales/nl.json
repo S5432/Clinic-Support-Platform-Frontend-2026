@@ -145,6 +145,7 @@
     "requestNewReset": "Nieuwe resetlink aanvragen",
     "resetDescription": "U wordt overal afgemeld en moet opnieuw inloggen.",
     "newPassword": "Nieuw wachtwoord",
-    "updatePassword": "Wachtwoord bijwerken"
+    "updatePassword": "Wachtwoord bijwerken",
+    "confirmNewPassword": "Bevestig nieuw wachtwoord"
   }
 }

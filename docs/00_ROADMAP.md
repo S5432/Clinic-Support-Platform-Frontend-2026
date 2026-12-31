@@ -31,8 +31,8 @@ Booking (Phase 3) needs clinic data. Until Phase 6 exists, create that data thro
 ## Current delivery status
 
 - Phase 0 foundation is owner-verified locally (build, lint, typecheck, unit tests and Playwright passed).
-- Phase 1 design system and app shell are implemented; the owner reported 34/34 unit tests, lint, typecheck, API type generation and production build passing. Two Phase 1 Playwright failures were reported (axe accessible-name mismatch and component-gallery route); this Phase 2 Part 1 archive includes targeted fixes and regression coverage, pending owner rerun.
-- Phase 2 is split into Part 1 (public registration and authentication flows) and Part 2 (invitations and authenticated account/security management). Part 1 implementation is included in the current source archive; owner verification is pending.
+- Phase 1 design system and app shell are implemented; the owner reported 34/34 unit tests, lint, typecheck, API type generation and production build passing. The owner later reported five Playwright failures in the Phase 2 Part 1 archive. This Phase 2 Part 2 archive includes fixes for the reported gallery route, password-field selectors, reset-password confirmation label and stable countdown effect dependencies; owner rerun is pending.
+- Phase 2 is split into Part 1 (public registration and authentication flows) and Part 2 (invitations and authenticated account/security management). Both parts are implemented in this source archive. The owner reported Part 1 lint, typecheck, unit tests and build passing; five E2E failures are addressed in this archive but require owner rerun. Part 2 verification is pending.
 - The pre-existing JSX authentication and admin-RBAC template is retained. New foundation modules use strict TypeScript settings; legacy JSX migration is incremental and remains a follow-up rather than a claim that the entire existing UI is already TypeScript.
 - Phase 0 still requires local dependency installation, typecheck, lint, unit, build and Playwright verification before it can be marked complete.
 

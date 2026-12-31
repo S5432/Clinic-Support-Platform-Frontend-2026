@@ -19,58 +19,32 @@ export default function VerifyEmailPage() {
   useDocumentTitle(t("auth.verifyEmailTitle", "Verify email"));
   const token = useUrlToken();
   const [attempt, setAttempt] = useState(0);
-  const [state, setState] = useState({
-    status: token ? "verifying" : "invalid",
-  });
-  const wait = useCountdown();
+  const [state, setState] = useState({ status: token ? "verifying" : "invalid" });
+  const { start: startWait, active: waitActive, remaining: waitRemaining } = useCountdown();
 
-  
   useEffect(() => {
     if (!token) return undefined;
-
     let active = true;
-
     setState({ status: "verifying" });
-
     verifyEmailOnce(token)
-      .then(() => {
-        if (active) {
-          setState({ status: "success" });
-        }
-      })
+      .then(() => active && setState({ status: "success" }))
       .catch((err) => {
         if (!active) return;
-
-        const expired =
-          isApiError(err) &&
-          (err.code === "INVALID_VERIFICATION_TOKEN" ||
-            err.code === "VALIDATION_ERROR");
-
-        setState(
-          expired ? { status: "invalid" } : { status: "error", error: err },
-        );
-
+        const expired = isApiError(err) && (err.code === "INVALID_VERIFICATION_TOKEN" || err.code === "VALIDATION_ERROR");
+        setState(expired ? { status: "invalid" } : { status: "error", error: err });
         const seconds = retryAfterOf(err);
-
-        if (seconds || (isApiError(err) && err.status === 429)) {
-          wait.start(seconds || env.RESEND_COOLDOWN_SECONDS);
-        }
+        if (seconds || (isApiError(err) && err.status === 429)) startWait(seconds || env.RESEND_COOLDOWN_SECONDS);
       });
-
     return () => {
       active = false;
     };
-  }, [token, attempt, wait]);
+  }, [token, attempt, startWait]);
+
   if (state.status === "verifying") {
     return (
       <div className="auth-loading">
-        <Spinner
-          size={28}
-          label={t("auth.verifyingEmail", "Verifying your email")}
-        />
-        <p className="auth-heading__text">
-          {t("auth.verifyingEmailEllipsis", "Verifying your email…")}
-        </p>
+        <Spinner size={28} label={t("auth.verifyingEmail", "Verifying your email")} />
+        <p className="auth-heading__text">{t("auth.verifyingEmailEllipsis", "Verifying your email…")}</p>
       </div>
     );
   }
@@ -78,14 +52,8 @@ export default function VerifyEmailPage() {
   if (state.status === "success") {
     return (
       <>
-        <AuthHeading
-          title={t("auth.emailVerified", "Email verified")}
-          icon={<Icon name="check-circle" size={28} />}
-        >
-          {t(
-            "auth.emailVerifiedDescription",
-            "Your account is ready. You can sign in now.",
-          )}
+        <AuthHeading title={t("auth.emailVerified", "Email verified")} icon={<Icon name="check-circle" size={28} />}>
+          {t("auth.emailVerifiedDescription", "Your account is ready. You can sign in now.")}
         </AuthHeading>
         <ButtonLink to="/login" block>
           {t("auth.continueSignIn", "Continue to sign in")}
@@ -97,18 +65,10 @@ export default function VerifyEmailPage() {
   if (state.status === "error") {
     return (
       <>
-        <AuthHeading
-          title={t("auth.verifyFailed", "We couldn’t verify your email")}
-        />
+        <AuthHeading title={t("auth.verifyFailed", "We couldn’t verify your email")} />
         <ErrorAlert error={state.error} />
-        <Button
-          block
-          disabled={wait.active}
-          onClick={() => setAttempt((n) => n + 1)}
-        >
-          {wait.active
-            ? `${t("auth.tryAgainIn", "Try again in")} ${formatDuration(wait.remaining)}`
-            : t("common.retry", "Try again")}
+        <Button block disabled={waitActive} onClick={() => setAttempt((n) => n + 1)}>
+          {waitActive ? `${t("auth.tryAgainIn", "Try again in")} ${formatDuration(waitRemaining)}` : t("common.retry", "Try again")}
         </Button>
       </>
     );
@@ -116,17 +76,8 @@ export default function VerifyEmailPage() {
 
   return (
     <>
-      <AuthHeading
-        title={t(
-          "auth.invalidVerificationTitle",
-          "This link is no longer valid",
-        )}
-        icon={<Icon name="alert" size={28} />}
-      >
-        {t(
-          "auth.invalidVerificationDescription",
-          "The verification link has expired or was already used. Request a new one and we’ll email it right away.",
-        )}
+      <AuthHeading title={t("auth.invalidVerificationTitle", "This link is no longer valid")} icon={<Icon name="alert" size={28} />}>
+        {t("auth.invalidVerificationDescription", "The verification link has expired or was already used. Request a new one and we’ll email it right away.")}
       </AuthHeading>
       <ButtonLink to="/check-email" block>
         {t("auth.resendVerification", "Resend verification email")}

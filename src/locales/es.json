@@ -145,6 +145,7 @@
     "requestNewReset": "Solicitar un enlace nuevo",
     "resetDescription": "Se cerrarán todas tus sesiones y tendrás que iniciar sesión de nuevo.",
     "newPassword": "Contraseña nueva",
-    "updatePassword": "Actualizar contraseña"
+    "updatePassword": "Actualizar contraseña",
+    "confirmNewPassword": "Confirma la nueva contraseña"
   }
 }
