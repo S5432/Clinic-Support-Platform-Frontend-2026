@@ -61,7 +61,7 @@ Register → verify → login; MFA; expired token; unverified login; invitation;
 - [x] Request a password reset and present the same neutral response for unknown addresses.
 - [x] Reset password with a one-time token; all previous sessions are invalidated by the backend.
 - [x] Add `Retry-After` countdown handling to registration, login, MFA, verification resend, verification, forgot-password and reset-password screens.
-- [ ] Run the full local Playwright suite against the updated archive.
+- [ ] Run local lint, typecheck, unit tests and production build against the updated archive.
 
 ## Part 2 implementation notes
 

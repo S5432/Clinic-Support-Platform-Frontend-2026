@@ -10,7 +10,6 @@ This part completes patient appointment lifecycle management. It adds upcoming/p
 - `src/features/appointments/pages/AppointmentsPage.jsx`: patient-scoped list and date-range filters with server pagination.
 - `src/features/appointments/pages/AppointmentDetailPage.jsx`: detail/history and eligibility-gated cancellation/reschedule flows.
 - `src/styles/phase3.css`: responsive appointment list, action and timeline styles.
-- `e2e/phase3-appointments-part2.spec.ts`: Playwright regression coverage.
 
 ## Backend contract used
 
@@ -47,8 +46,11 @@ Run from the frontend project root:
 npm run lint
 npm run typecheck
 npm run test
-npm run test:e2e
 npm run build
 ```
 
-Use the FastAPI backend on `http://127.0.0.1:8001`; Vite uses `http://localhost:5173` and Playwright starts its isolated server on port `5174`.
+Use the FastAPI backend on `http://127.0.0.1:8001`; Vite uses `http://localhost:5173`. The recurring Playwright suite and `test:e2e` command are not included in this delivery.
+
+## Verification scope update
+
+The owner requested removal of the recurring Playwright E2E suite because its cross-phase failures were repeatedly blocking delivery. The `test:e2e` package script, Playwright config, browser-test files and Playwright-only dependencies are therefore excluded from this archive. The application features remain; verify with `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`.

@@ -23,6 +23,7 @@ import { formatDateTime, formatDuration } from "../../../utils/format.js";
 import { useCountdown } from "../../../hooks/useCountdown.js";
 
 const STEPS = ["Service", "Clinic and doctor", "Time", "Confirm"];
+const EMPTY_SLOTS = [];
 const dateOnly = (date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 const dateInTimezone = (timeZone) => {
@@ -116,10 +117,7 @@ export default function BookingPage() {
     enabled: Boolean(serviceId && locationId && doctorId && step >= 2),
     staleTime: 15_000,
   });
-  const slots = useMemo(
-    () => availabilityQuery.data?.slots || [],
-    [availabilityQuery.data?.slots],
-  );
+  const slots = availabilityQuery.data?.slots ?? EMPTY_SLOTS;
   const groupedSlots = useMemo(() => {
     const groups = { morning: [], afternoon: [], evening: [] };
     for (const item of slots) {

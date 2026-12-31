@@ -35,15 +35,13 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
-npx playwright install chromium
-npm run test:e2e
 ```
 
 The browser suite includes axe WCAG 2.1 AA checks for both the authenticated app shell and the development component gallery, checks both themes, and attaches viewport captures at 360, 768 and 1440 px. Dialog keyboard behavior and workspace-role mapping have unit tests. German locale is included in the supported language set; verify long labels on the app shell after signing in with test roles.
 
 ## Done when
 
-- [ ] Local lint, typecheck, unit tests, production build and Playwright checks pass.
+- [ ] Local lint, typecheck, unit tests, production build pass.
 - [ ] All components work in both themes and pass axe checks.
 - [ ] Long German labels do not break layouts at 360, 768 and 1440 px.
 - [ ] Owner approves the logo, colors and dashboard mock in `/dev/components`.
@@ -56,12 +54,10 @@ The owner reported two Playwright failures after the Phase 1 run. This Phase 2 P
 
 - The disabled topbar search accessible name now contains its visible `Search` label and `⌘ K` hint; the account menu name includes the visible avatar initials.
 - The development-only `/dev/components` gallery is mounted as a direct development route with its own Suspense fallback, so it can be opened directly without requiring an authenticated workspace route.
-- The existing WCAG 2.1 AA browser tests remain enabled; no axe rules were disabled or excluded.
-
-Re-run `npm run test:e2e` locally to verify these regression fixes in the owner's browser environment.
+- The existing accessibility and responsive behavior remains part of the application. The Playwright E2E runner and its CI job were subsequently removed at the owner’s request; no application accessibility rules were disabled.
 
 ### Regression fixes carried into Phase 3
 
-- The development component gallery is eagerly loaded only in development and its Playwright web server is always started fresh to avoid stale-server reuse.
+- The development component gallery remains available only in development builds.
 - Profile phone input keeps the accessible label exactly “Phone number”; optionality is communicated by helper text instead of changing the label.
 - Invitation preview accepts the backend response body and a conventional `data` envelope for API gateway compatibility.

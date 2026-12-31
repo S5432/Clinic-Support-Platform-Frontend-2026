@@ -90,9 +90,12 @@ export default function App() {
               path="app"
               element={<RequireWorkspaceRole workspace="patient" />}
             >
-              <Route index element={<DashboardPage />} />
+              <Route index element={<DashboardPage workspace="patient" />} />
               <Route path="book" element={<BookingPage />} />
-              <Route path="dashboard" element={<DashboardPage />} />
+              <Route
+                path="dashboard"
+                element={<DashboardPage workspace="patient" />}
+              />
               <Route path="appointments" element={<AppointmentsPage />} />
               <Route
                 path="appointments/:id"

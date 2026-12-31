@@ -129,12 +129,12 @@ function SystemStatus() {
   );
 }
 
-export default function DashboardPage() {
+export default function DashboardPage({ workspace: forcedWorkspace } = {}) {
   const { t } = useTranslation();
   useDocumentTitle(t("dashboard.title", "Dashboard"));
   const { user, isAdmin: isAdminRole } = useAuth();
   const { pathname } = useLocation();
-  const workspace = getActiveWorkspace(pathname, user);
+  const workspace = forcedWorkspace || getActiveWorkspace(pathname, user);
   const isAdmin = isAdminRole && FEATURES.adminUsers;
   const patientDashboard = useQuery({
     queryKey: ["patient-dashboard"],

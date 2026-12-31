@@ -25,7 +25,7 @@
 
 ## Testing
 
-- [ ] Playwright journeys for patient, staff, doctor and admin, against a real staging backend.
+- [ ] Browser journeys for patient, staff, doctor and admin, against a real staging backend.
 - [ ] Negative tests for `401`, `403`, `409`, `422`, `429` and offline.
 
 ## Deployment

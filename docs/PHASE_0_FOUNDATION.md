@@ -12,7 +12,7 @@
 - [x] Preserved body-token development mode and added cookie-mode request/refresh plumbing. Cookie mode requires the backend's CSRF endpoint to return `csrf_token` or `token`, and the backend must set the refresh cookie.
 - [x] Configured TanStack Query to avoid retries for 4xx responses and all mutations.
 - [x] Added i18next resources for `en`, `pt-BR`, `de`, `nl`, and `es`.
-- [x] Added Vitest, Testing Library, MSW setup, Playwright config and a CI workflow for lint, typecheck, unit tests, build and browser tests.
+- [x] Added Vitest, Testing Library, MSW setup, A CI workflow for lint, typecheck, unit tests and build. Browser E2E tooling was removed from the current delivery at the owner’s request.
 - [x] Added typed health endpoint contracts and liveness/readiness calls.
 
 ## Environment
@@ -39,8 +39,6 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
-npx playwright install chromium
-npm run test:e2e
 npm run api:types
 ```
 

@@ -491,13 +491,15 @@ export default function AppointmentDetailPage() {
         }
       >
         <ErrorAlert error={actionError} />
-        {/* {(dialog === "cancel" || dialog === "late-cancel") && (
+        {(dialog === "cancel" || dialog === "late-cancel") && (
           <label className="field">
             <span className="field__label">
-              {t(
-                "appointments.reason",
-                "Reason (optional for direct cancellation)",
-              )}
+              {dialog === "late-cancel"
+                ? t("appointments.reasonRequired", "Reason")
+                : t(
+                    "appointments.reason",
+                    "Reason (optional for direct cancellation)",
+                  )}
             </span>
             <textarea
               className="input"
@@ -510,33 +512,7 @@ export default function AppointmentDetailPage() {
               )}
             />
           </label>
-        )} */}
-        {(dialog === "cancel" || dialog === "late-cancel") && (
-          <div className="field">
-            <label
-              className="field__label"
-              htmlFor="appointment-cancellation-reason"
-            >
-              {t(
-                "appointments.reason",
-                "Reason (optional for direct cancellation)",
-              )}
-            </label>
-
-            <textarea
-              id="appointment-cancellation-reason"
-              className="input"
-              rows={3}
-              value={reason}
-              onChange={(event) => setReason(event.target.value)}
-              placeholder={t(
-                "appointments.reasonPlaceholder",
-                "Tell the clinic why you need to cancel",
-              )}
-            />
-          </div>
         )}
-
         {(dialog === "reschedule" || dialog === "late-reschedule") && (
           <div className="form">
             <label className="field">

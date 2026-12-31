@@ -4,10 +4,10 @@ CareLingua is the working product name used by the frontend roadmap. Confirm the
 
 ## Delivery status
 
-- **Phase 0 — Foundation:** implemented and locally verified by the project owner (build, lint, TypeScript, unit tests and Playwright).
-- **Phase 1 — Design system and app shell:** implemented. The owner reported lint, typecheck, 34/34 unit tests, API type generation and production build passing; accessibility E2E regressions are included in this archive for rerun.
-- **Phase 2 — Authentication and account:** Part 1 and Part 2 are implemented in this archive. Owner verification of the latest E2E suite is pending.
-- **Phases 3–9:** remain future implementation milestones.
+- **Phase 0 — Foundation:** implemented; owner-reported local checks included build, lint, TypeScript, unit tests and browser checks.
+- **Phase 1 — Design system and app shell:** implemented. The owner reported lint, typecheck, 34/34 unit tests, API type generation and production build passing.
+- **Phase 2 — Authentication and account:** Part 1 and Part 2 are implemented.
+- **Phase 3 — Patient booking and appointment management:** Parts 1 and 2 are implemented.
 
 Read `docs/00_ROADMAP.md`, `docs/01_DESIGN_SYSTEM.md`, `docs/PHASE_1_DESIGN_SYSTEM_AND_SHELL.md` and `docs/API_COVERAGE.md` for the implementation plan.
 
@@ -48,8 +48,6 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
-npx playwright install chromium
-npm run test:e2e
 npm run api:types
 ```
 
@@ -57,7 +55,7 @@ npm run api:types
 
 ## Phase 1 design system
 
-The visual direction is **Clear Glass Clinic**: calm light-first clinic surfaces, a teal signal color, Source Serif 4 headings, Figtree interface text, a responsive deep-teal sidebar, mobile tab bar, role-aware workspaces, and a time-based Day Line. Light and dark themes are supported. The `/dev/components` gallery is registered only in development builds. The Playwright server uses a dedicated development port so the gallery test does not accidentally reuse another running Vite instance.
+The visual direction is **Clear Glass Clinic**: calm light-first clinic surfaces, a teal signal color, Source Serif 4 headings, Figtree interface text, a responsive deep-teal sidebar, mobile tab bar, role-aware workspaces, and a time-based Day Line. Light and dark themes are supported. The `/dev/components` gallery is registered only in development builds.
 
 Reusable primitives live in `src/design-system/components`; workspace navigation lives in `src/design-system/navigation`; SVG brand assets live in `src/design-system/brand`. Existing authentication and admin user/RBAC pages are retained.
 
@@ -78,9 +76,7 @@ Phase 2 is split into two independently verifiable deliveries. Part 1 implements
 
 Implemented public authentication journeys: patient registration (`POST /auth/register`), email verification and neutral resend, password login, `202` email-MFA challenge/verify/resend, forgot password and one-time reset password. Registration sends the required privacy acceptance, optional marketing preference, preferred language and detected/editable IANA time zone. MFA challenge data remains in AuthContext memory only.
 
-Phase 1/Part 1 regression fixes in this archive include the accessible-name updates, a directly addressable component gallery route, unambiguous password textbox E2E selectors, a translated “Confirm new password” label, and stable countdown callback dependencies. The Playwright server now uses port `5174` rather than reusing the regular development server on `5173`.
-
-Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm run test:e2e`. The E2E suite now includes Phase 2 Part 1 request/flow checks. Start the backend on port `8001` before `npm run api:types`.
+Earlier browser-test selectors and gallery routing fixes are retained in the application. The recurring Playwright suite and `test:e2e` command have been removed from this delivery at the owner’s request. Use the lint, typecheck, unit-test and build commands below. Start the backend on port `8001` before `npm run api:types`.
 
 **Dependency audit note:** The owner reported 8 npm audit findings (3 moderate, 3 high, 2 critical) after installing dependencies. Do not run `npm audit fix --force` blindly; inspect `npm audit` and assess breaking upgrades separately before deployment.
 
@@ -91,7 +87,7 @@ Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm ru
 - Security management supports password change (replaces this device's token pair), email MFA enable/disable, active-session listing, revocation of other sessions and sign out everywhere.
 - MFA challenge tokens are kept in component memory only. The backend remains authoritative for permissions and role-based MFA restrictions.
 
-Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e` and `npm run build`. Playwright starts its own Vite server at `http://127.0.0.1:5174`; the normal `npm run dev` server remains at port `5173`. Start the backend on port `8001` for `npm run api:types` and live API testing.
+Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. Start the backend on port `8001` for `npm run api:types` and live API testing.
 
 ## Phase 3 Part 1
 

@@ -39,9 +39,8 @@ npm install
 npm run lint
 npm run typecheck
 npm test
-npm run test:e2e
 npm run build
 npm run api:types
 ```
 
-The Playwright web server now always starts a fresh Vite process on port `5174` to avoid reusing a stale development server. The normal development server remains on port `5173`; the backend proxy target remains `http://127.0.0.1:8001`.
+The recurring Playwright suite and `test:e2e` command were removed at the owner’s request. The normal development server remains on port `5173`; the backend proxy target remains `http://127.0.0.1:8001`.

@@ -32,12 +32,12 @@ Booking (Phase 3) needs clinic data. Until Phase 6 exists, create that data thro
 
 ## Current delivery status
 
-- Phase 0 foundation is owner-verified locally (build, lint, typecheck, unit tests and Playwright passed).
-- Phase 1 design system and app shell are implemented; the owner reported 34/34 unit tests, lint, typecheck, API type generation and production build passing. The owner later reported five Playwright failures in the Phase 2 Part 1 archive. This Phase 2 Part 2 archive includes fixes for the reported gallery route, password-field selectors, reset-password confirmation label and stable countdown effect dependencies; owner rerun is pending.
+- Phase 0 foundation was owner-verified locally (build, lint, typecheck, unit tests and browser checks passed).
+- Phase 1 design system and app shell are implemented; the owner reported 34/34 unit tests, lint, typecheck, API type generation and production build passing. The owner later reported browser-test failures in the Phase 2 Part 1 archive. Earlier deliveries included targeted gallery route, password-field selector, reset-password confirmation label and countdown effect dependency corrections.
 - Phase 2 is split into Part 1 (public registration and authentication flows) and Part 2 (invitations and authenticated account/security management). Both parts are implemented in this source archive. The owner reported Part 1 lint, typecheck, unit tests and build passing; five E2E failures are addressed in this archive but require owner rerun. Part 2 verification is pending.
 - The pre-existing JSX authentication and admin-RBAC template is retained. New foundation modules use strict TypeScript settings; legacy JSX migration is incremental and remains a follow-up rather than a claim that the entire existing UI is already TypeScript.
-- Phase 0 still requires local dependency installation, typecheck, lint, unit, build and Playwright verification before it can be marked complete.
-- Phase 3 Part 1 and Part 2 are implemented in this archive. The owner reported 19/23 Playwright tests passing on the Part 1 archive; this delivery addresses the three patient-dashboard heading failures and the ambiguous invitation-role assertion, and adds appointment lifecycle screens. Owner rerun of all checks is required before Phase 3 is marked verified.
+- Phase 0 still requires local dependency installation, typecheck, lint, unit-test and build verification before it can be marked complete.
+- Phase 3 Part 1 and Part 2 are implemented in this archive. The patient dashboard route is explicitly bound to the patient workspace, invitation preview responses are normalized across common API envelopes, and late-cancellation reason labels are explicit. The recurring Playwright suite and `test:e2e` command were removed at the owner’s request; run lint, typecheck, unit tests and production build for local verification.
 
 ## Stack
 
@@ -55,7 +55,7 @@ Booking (Phase 3) needs clinic data. Until Phase 6 exists, create that data thro
 | Charts                | Recharts                                         |
 | Languages             | i18next (`en`, `pt-BR`, `de`, `nl`, `es`)        |
 | API types             | openapi-typescript                               |
-| Tests                 | Vitest, Testing Library, MSW, Playwright, axe    |
+| Tests                 | Vitest, Testing Library, MSW                     |
 
 Use current stable versions and commit the lockfile.
 
