@@ -40,7 +40,8 @@ export default function ForgotPasswordPage() {
     } catch (err) {
       setError(err);
       const wait = retryAfterOf(err);
-      if (wait || (err?.status === 429)) cooldown.start(wait || env.RESEND_COOLDOWN_SECONDS);
+      if (wait || err?.status === 429)
+        cooldown.start(wait || env.RESEND_COOLDOWN_SECONDS);
     } finally {
       setSubmitting(false);
     }
@@ -48,11 +49,21 @@ export default function ForgotPasswordPage() {
 
   return (
     <>
-      <AuthHeading title={t("auth.forgotTitle", "Reset your password")}>{t("auth.forgotDescription", "Enter your email and we’ll send you a link to choose a new password.")}</AuthHeading>
+      <AuthHeading title={t("auth.forgotTitle", "Reset your password")}>
+        {t(
+          "auth.forgotDescription",
+          "Enter your email and we’ll send you a link to choose a new password.",
+        )}
+      </AuthHeading>
 
       {sentTo && (
         <Alert tone="success" title={t("auth.checkInbox", "Check your inbox")}>
-          {t("auth.forgotNeutral", "If an account exists for")} <strong>{sentTo}</strong>{t("auth.forgotNeutralEnd", ", we sent a reset link. It works once and expires soon.")}
+          {t("auth.forgotNeutral", "If an account exists for")}{" "}
+          <strong>{sentTo}</strong>
+          {t(
+            "auth.forgotNeutralEnd",
+            ", we sent a reset link. It works once and expires soon.",
+          )}
         </Alert>
       )}
       <ErrorAlert error={error} />
@@ -69,8 +80,17 @@ export default function ForgotPasswordPage() {
           onChange={(e) => setEmail(e.target.value)}
           error={fieldError}
         />
-        <Button type="submit" block loading={submitting} disabled={cooldown.active}>
-          {cooldown.active ? `${t("auth.resendIn", "Send again in")} ${formatDuration(cooldown.remaining)}` : sentTo ? t("auth.sendAgain", "Send again") : t("auth.sendResetLink", "Send reset link")}
+        <Button
+          type="submit"
+          block
+          loading={submitting}
+          disabled={cooldown.active}
+        >
+          {cooldown.active
+            ? `${t("auth.resendIn", "Send again in")} ${formatDuration(cooldown.remaining)}`
+            : sentTo
+              ? t("auth.sendAgain", "Send again")
+              : t("auth.sendResetLink", "Send reset link")}
         </Button>
       </form>
 

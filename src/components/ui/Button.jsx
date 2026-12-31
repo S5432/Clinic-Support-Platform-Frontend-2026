@@ -2,7 +2,14 @@ import { Link } from "react-router-dom";
 import Spinner from "./Spinner.jsx";
 
 function classes({ variant, size, block, loading, className }) {
-  return ["btn", `btn--${variant}`, size === "sm" && "btn--sm", block && "btn--block", loading && "is-loading", className]
+  return [
+    "btn",
+    `btn--${variant}`,
+    size === "sm" && "btn--sm",
+    block && "btn--block",
+    loading && "is-loading",
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 }
@@ -33,9 +40,22 @@ export default function Button({
   );
 }
 
-export function ButtonLink({ to, variant = "primary", size = "md", block = false, icon, className = "", children, ...rest }) {
+export function ButtonLink({
+  to,
+  variant = "primary",
+  size = "md",
+  block = false,
+  icon,
+  className = "",
+  children,
+  ...rest
+}) {
   return (
-    <Link to={to} className={classes({ variant, size, block, loading: false, className })} {...rest}>
+    <Link
+      to={to}
+      className={classes({ variant, size, block, loading: false, className })}
+      {...rest}
+    >
       {icon}
       <span>{children}</span>
     </Link>

@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import Toast from "../design-system/components/Toast.jsx";
 
@@ -20,7 +28,10 @@ export function ToastProvider({ children }) {
       counter.current += 1;
       const id = counter.current;
       setToasts((list) => [...list.slice(-3), { id, tone, title, message }]);
-      timers.current.set(id, setTimeout(() => dismiss(id), tone === "error" ? 8000 : 5000));
+      timers.current.set(
+        id,
+        setTimeout(() => dismiss(id), tone === "error" ? 8000 : 5000),
+      );
     },
     [dismiss],
   );
@@ -43,8 +54,21 @@ export function ToastProvider({ children }) {
     <ToastContext.Provider value={api}>
       {children}
       {createPortal(
-        <div className="toasts" role="region" aria-label="Notifications" aria-live="polite">
-          {toasts.map((t) => <Toast key={t.id} tone={t.tone} title={t.title} message={t.message} onDismiss={() => dismiss(t.id)} />)}
+        <div
+          className="toasts"
+          role="region"
+          aria-label="Notifications"
+          aria-live="polite"
+        >
+          {toasts.map((t) => (
+            <Toast
+              key={t.id}
+              tone={t.tone}
+              title={t.title}
+              message={t.message}
+              onDismiss={() => dismiss(t.id)}
+            />
+          ))}
         </div>,
         document.body,
       )}

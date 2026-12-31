@@ -7,7 +7,10 @@ export default function PasswordStrength({ password }) {
     <div className="strength" aria-live="polite">
       <div className="strength__bars" aria-hidden="true">
         {[1, 2, 3, 4].map((n) => (
-          <span key={n} className={n <= score ? `is-on is-level-${score}` : ""} />
+          <span
+            key={n}
+            className={n <= score ? `is-on is-level-${score}` : ""}
+          />
         ))}
       </div>
       <span className="strength__label">Strength: {label}</span>

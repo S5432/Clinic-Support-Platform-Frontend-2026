@@ -151,12 +151,7 @@
   "booking": {
     "title": "Termin buchen",
     "subtitle": "Wählen Sie eine Leistung, einen Standort und einen verfügbaren Termin.",
-    "steps": [
-      "Leistung",
-      "Standort und Arzt",
-      "Uhrzeit",
-      "Bestätigen"
-    ],
+    "steps": ["Leistung", "Standort und Arzt", "Uhrzeit", "Bestätigen"],
     "chooseService": "Leistung auswählen",
     "location": "Klinikstandort",
     "doctor": "Arzt",

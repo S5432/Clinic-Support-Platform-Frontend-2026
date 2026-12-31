@@ -8,7 +8,10 @@ export default function NotFoundPage() {
   useDocumentTitle("Page not found");
   return (
     <AuthShell>
-      <AuthHeading title="Page not found" icon={<Icon name="search" size={26} />}>
+      <AuthHeading
+        title="Page not found"
+        icon={<Icon name="search" size={26} />}
+      >
         The page you’re looking for doesn’t exist or has moved.
       </AuthHeading>
       <ButtonLink to="/" block>

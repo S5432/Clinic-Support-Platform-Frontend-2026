@@ -3,7 +3,10 @@ import { useAuth } from "./AuthContext.jsx";
 import { BootError, FullScreenLoader } from "../components/ui/Splash.jsx";
 import ForbiddenPage from "../pages/ForbiddenPage.jsx";
 import { safeNext } from "../utils/navigation.js";
-import { getUserWorkspaces, WORKSPACES } from "../design-system/navigation/workspaces.js";
+import {
+  getUserWorkspaces,
+  WORKSPACES,
+} from "../design-system/navigation/workspaces.js";
 
 /** Signed-in users only. Others go to /login?next=<where they were headed>. */
 export function RequireAuth() {
@@ -11,7 +14,8 @@ export function RequireAuth() {
   const location = useLocation();
 
   if (status === "loading") return <FullScreenLoader />;
-  if (status === "error") return <BootError error={bootError} onRetry={retryBoot} />;
+  if (status === "error")
+    return <BootError error={bootError} onRetry={retryBoot} />;
   if (status === "unauthenticated") {
     if (signedOut) return <Navigate to="/login" replace />; // deliberate sign-out: no "next"
     const next = encodeURIComponent(location.pathname + location.search);
@@ -32,11 +36,14 @@ export function GuestOnly() {
   const location = useLocation();
 
   if (status === "loading") return <FullScreenLoader />;
-  if (status === "error") return <BootError error={bootError} onRetry={retryBoot} />;
+  if (status === "error")
+    return <BootError error={bootError} onRetry={retryBoot} />;
   if (isAuthenticated) {
     const requested = new URLSearchParams(location.search).get("next");
     const defaultWorkspace = getUserWorkspaces(user)[0] || "patient";
-    const next = requested ? safeNext(requested) : WORKSPACES[defaultWorkspace].base;
+    const next = requested
+      ? safeNext(requested)
+      : WORKSPACES[defaultWorkspace].base;
     return <Navigate to={next} replace />;
   }
   return <Outlet />;
@@ -45,5 +52,9 @@ export function GuestOnly() {
 /** Workspace guard is a navigation convenience; backend permissions remain authoritative. */
 export function RequireWorkspaceRole({ workspace }) {
   const { user } = useAuth();
-  return getUserWorkspaces(user).includes(workspace) ? <Outlet /> : <ForbiddenPage />;
+  return getUserWorkspaces(user).includes(workspace) ? (
+    <Outlet />
+  ) : (
+    <ForbiddenPage />
+  );
 }

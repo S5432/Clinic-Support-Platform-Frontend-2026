@@ -5,7 +5,11 @@ import { useAuth } from "../../../auth/AuthContext.jsx";
 import { getUser } from "../../../api/adminUsers.js";
 import { isApiError } from "../../../api/errors.js";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
-import { displayName, formatDateTime, formatRelative } from "../../../utils/format.js";
+import {
+  displayName,
+  formatDateTime,
+  formatRelative,
+} from "../../../utils/format.js";
 import PageHeader from "../../../components/ui/PageHeader.jsx";
 import GlassCard from "../../../components/ui/GlassCard.jsx";
 import Button, { ButtonLink } from "../../../components/ui/Button.jsx";
@@ -29,7 +33,8 @@ export default function UserDetailPage() {
   const query = useQuery({
     queryKey: adminKeys.detail(id),
     queryFn: ({ signal }) => getUser(id, signal),
-    retry: (count, err) => !(isApiError(err) && err.status < 500 && err.status > 0) && count < 2,
+    retry: (count, err) =>
+      !(isApiError(err) && err.status < 500 && err.status > 0) && count < 2,
   });
   const user = query.data;
   useDocumentTitle(user ? displayName(user) : "User");
@@ -52,20 +57,30 @@ export default function UserDetailPage() {
   }
 
   if (query.isError) {
-    const gone = isApiError(query.error) && ["USER_NOT_FOUND", "VALIDATION_ERROR"].includes(query.error.code);
+    const gone =
+      isApiError(query.error) &&
+      ["USER_NOT_FOUND", "VALIDATION_ERROR"].includes(query.error.code);
     return (
       <>
         <PageHeader title="User" back={back} />
         <GlassCard>
           {gone ? (
-            <EmptyState icon="user" title="User not found" action={<ButtonLink to="/admin/users">Back to users</ButtonLink>}>
+            <EmptyState
+              icon="user"
+              title="User not found"
+              action={<ButtonLink to="/admin/users">Back to users</ButtonLink>}
+            >
               This user may have been deleted.
             </EmptyState>
           ) : (
             <ErrorAlert
               error={query.error}
               action={
-                <Button size="sm" variant="glass" onClick={() => query.refetch()}>
+                <Button
+                  size="sm"
+                  variant="glass"
+                  onClick={() => query.refetch()}
+                >
                   Try again
                 </Button>
               }
@@ -86,11 +101,19 @@ export default function UserDetailPage() {
         back={back}
         actions={
           user.is_active ? (
-            <Button variant="danger" icon={<Icon name="ban" size={17} />} disabled={isSelf} onClick={() => setPending({ type: "deactivate", user })}>
+            <Button
+              variant="danger"
+              icon={<Icon name="ban" size={17} />}
+              disabled={isSelf}
+              onClick={() => setPending({ type: "deactivate", user })}
+            >
               Deactivate
             </Button>
           ) : (
-            <Button icon={<Icon name="user-check" size={17} />} onClick={() => setPending({ type: "activate", user })}>
+            <Button
+              icon={<Icon name="user-check" size={17} />}
+              onClick={() => setPending({ type: "activate", user })}
+            >
               Reactivate
             </Button>
           )
@@ -98,7 +121,9 @@ export default function UserDetailPage() {
       />
 
       {isSelf && (
-        <Alert tone="info">This is your own account. You can’t deactivate or delete yourself.</Alert>
+        <Alert tone="info">
+          This is your own account. You can’t deactivate or delete yourself.
+        </Alert>
       )}
       {!user.is_active && (
         <Alert tone="warning" title="This account is inactive">
@@ -133,7 +158,10 @@ export default function UserDetailPage() {
             <div>
               <dt>Joined</dt>
               <dd>
-                {formatDateTime(user.created_at)} <span className="muted">({formatRelative(user.created_at)})</span>
+                {formatDateTime(user.created_at)}{" "}
+                <span className="muted">
+                  ({formatRelative(user.created_at)})
+                </span>
               </dd>
             </div>
             <div>
@@ -147,9 +175,13 @@ export default function UserDetailPage() {
           </dl>
         </GlassCard>
 
-        <GlassCard title="Danger zone" description="Deactivating is reversible. Deleting is not.">
+        <GlassCard
+          title="Danger zone"
+          description="Deactivating is reversible. Deleting is not."
+        >
           <p className="muted">
-            Deactivate to block access while keeping the account and its history. Delete only when the data has to be erased.
+            Deactivate to block access while keeping the account and its
+            history. Delete only when the data has to be erased.
           </p>
           <div className="form__actions">
             <Button

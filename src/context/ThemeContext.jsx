@@ -1,4 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 
 const STORAGE_KEY = "carelingua.theme"; // "light" | "dark"; absent = follow the system
 const ThemeContext = createContext(null);
@@ -15,7 +22,9 @@ function readPreference() {
 
 export function ThemeProvider({ children }) {
   const [preference, setPreferenceState] = useState(readPreference);
-  const [systemDark, setSystemDark] = useState(() => window.matchMedia(QUERY).matches);
+  const [systemDark, setSystemDark] = useState(
+    () => window.matchMedia(QUERY).matches,
+  );
 
   useEffect(() => {
     const mql = window.matchMedia(QUERY);
@@ -24,11 +33,14 @@ export function ThemeProvider({ children }) {
     return () => mql.removeEventListener("change", onChange);
   }, []);
 
-  const resolved = preference === "system" ? (systemDark ? "dark" : "light") : preference;
+  const resolved =
+    preference === "system" ? (systemDark ? "dark" : "light") : preference;
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", resolved);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", resolved === "dark" ? "#081C23" : "#EEF5F6");
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", resolved === "dark" ? "#081C23" : "#EEF5F6");
   }, [resolved]);
 
   const setPreference = useCallback((next) => {
@@ -41,8 +53,13 @@ export function ThemeProvider({ children }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ preference, resolved, setPreference }), [preference, resolved, setPreference]);
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  const value = useMemo(
+    () => ({ preference, resolved, setPreference }),
+    [preference, resolved, setPreference],
+  );
+  return (
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+  );
 }
 
 export function useTheme() {

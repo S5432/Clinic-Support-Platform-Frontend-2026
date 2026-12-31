@@ -7,7 +7,15 @@ afterEach(cleanup);
 describe("Dialog accessibility", () => {
   it("traps Tab navigation and closes on Escape", () => {
     const onClose = vi.fn();
-    render(<><button type="button">Opener</button><Modal open onClose={onClose} title="Accessible dialog"><button type="button">First action</button><button type="button">Last action</button></Modal></>);
+    render(
+      <>
+        <button type="button">Opener</button>
+        <Modal open onClose={onClose} title="Accessible dialog">
+          <button type="button">First action</button>
+          <button type="button">Last action</button>
+        </Modal>
+      </>,
+    );
     const first = screen.getByRole("button", { name: "First action" });
     const last = screen.getByRole("button", { name: "Last action" });
     expect(first).toHaveFocus();

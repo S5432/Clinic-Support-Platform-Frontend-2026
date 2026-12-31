@@ -1,6 +1,11 @@
 import Icon from "./Icon.jsx";
 
-export default function EmptyState({ icon = "search", title, children, action }) {
+export default function EmptyState({
+  icon = "search",
+  title,
+  children,
+  action,
+}) {
   return (
     <div className="empty">
       <span className="empty__icon">

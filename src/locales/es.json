@@ -151,12 +151,7 @@
   "booking": {
     "title": "Reservar una cita",
     "subtitle": "Elija un servicio, una clínica y una hora disponible.",
-    "steps": [
-      "Servicio",
-      "Clínica y médico",
-      "Hora",
-      "Confirmar"
-    ],
+    "steps": ["Servicio", "Clínica y médico", "Hora", "Confirmar"],
     "chooseService": "Elegir un servicio",
     "location": "Ubicación de la clínica",
     "doctor": "Médico",

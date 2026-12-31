@@ -151,12 +151,7 @@
   "booking": {
     "title": "Afspraak boeken",
     "subtitle": "Kies een dienst, locatie en beschikbaar tijdstip.",
-    "steps": [
-      "Dienst",
-      "Locatie en arts",
-      "Tijd",
-      "Bevestigen"
-    ],
+    "steps": ["Dienst", "Locatie en arts", "Tijd", "Bevestigen"],
     "chooseService": "Kies een dienst",
     "location": "Klinieklocatie",
     "doctor": "Arts",

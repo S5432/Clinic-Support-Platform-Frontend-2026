@@ -18,7 +18,9 @@ export function BootError({ error, onRetry }) {
     <div className="splash">
       <div className="glass card splash__card">
         <h1 className="card__title">We can’t reach the server</h1>
-        <p className="card__desc">{errorMessage(error, "Something went wrong while starting the app.")}</p>
+        <p className="card__desc">
+          {errorMessage(error, "Something went wrong while starting the app.")}
+        </p>
         {reference && <p className="alert__ref">Reference: {reference}</p>}
         <Button onClick={onRetry} block>
           Try again

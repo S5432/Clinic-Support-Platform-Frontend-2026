@@ -7,7 +7,10 @@ export function parseUtc(value) {
 }
 
 const dateFmt = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
-const dateTimeFmt = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
+const dateTimeFmt = new Intl.DateTimeFormat(undefined, {
+  dateStyle: "medium",
+  timeStyle: "short",
+});
 const relFmt = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
 
 export function formatDate(value) {
@@ -32,7 +35,8 @@ export function formatRelative(value) {
     ["minute", 60],
   ];
   for (const [unit, size] of steps) {
-    if (Math.abs(seconds) >= size) return relFmt.format(Math.round(seconds / size), unit);
+    if (Math.abs(seconds) >= size)
+      return relFmt.format(Math.round(seconds / size), unit);
   }
   return "just now";
 }
@@ -50,7 +54,10 @@ export function initials(user) {
   const name = user?.full_name?.trim();
   if (name) {
     const parts = name.split(/\s+/).filter(Boolean);
-    return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+    return (
+      (parts[0]?.[0] ?? "") +
+      (parts.length > 1 ? parts[parts.length - 1][0] : "")
+    ).toUpperCase();
   }
   return (user?.email?.[0] ?? "?").toUpperCase();
 }

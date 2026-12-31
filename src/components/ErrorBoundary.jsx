@@ -20,7 +20,9 @@ export default class ErrorBoundary extends Component {
       <div className="splash">
         <div className="glass card splash__card" role="alert">
           <h1 className="card__title">Something went wrong</h1>
-          <p className="card__desc">The page hit an unexpected error. Reloading usually fixes it.</p>
+          <p className="card__desc">
+            The page hit an unexpected error. Reloading usually fixes it.
+          </p>
           <Button block onClick={() => window.location.reload()}>
             Reload the page
           </Button>

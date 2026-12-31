@@ -1,4 +1,13 @@
-import { Timer, Hourglass, CalendarCheck, UserCheck, CircleCheck, CircleX, UserX, ClockAlert } from "lucide-react";
+import {
+  Timer,
+  Hourglass,
+  CalendarCheck,
+  UserCheck,
+  CircleCheck,
+  CircleX,
+  UserX,
+  ClockAlert,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const statusMap = {
@@ -15,6 +24,15 @@ const statusMap = {
 
 export default function StatusBadge({ status, label }) {
   const { t } = useTranslation();
-  const [defaultLabel, tone, Icon] = statusMap[status] || [status || "Unknown", "gray", CircleX];
-  return <span className={`ds-status ds-status--${tone}`}><Icon size={14} aria-hidden="true"/><span>{label || t(`status.${status}`, defaultLabel)}</span></span>;
+  const [defaultLabel, tone, Icon] = statusMap[status] || [
+    status || "Unknown",
+    "gray",
+    CircleX,
+  ];
+  return (
+    <span className={`ds-status ds-status--${tone}`}>
+      <Icon size={14} aria-hidden="true" />
+      <span>{label || t(`status.${status}`, defaultLabel)}</span>
+    </span>
+  );
 }

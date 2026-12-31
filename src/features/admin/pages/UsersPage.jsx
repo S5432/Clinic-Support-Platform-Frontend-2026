@@ -4,7 +4,11 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../../auth/AuthContext.jsx";
 import { listUsers } from "../../../api/adminUsers.js";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
-import { displayName, formatDate, formatNumber } from "../../../utils/format.js";
+import {
+  displayName,
+  formatDate,
+  formatNumber,
+} from "../../../utils/format.js";
 import PageHeader from "../../../components/ui/PageHeader.jsx";
 import GlassCard from "../../../components/ui/GlassCard.jsx";
 import { SelectField } from "../../../components/ui/Field.jsx";
@@ -35,7 +39,8 @@ export default function UsersPage() {
       if (resetPage && !("page" in patch)) next.page = 1;
       const out = new URLSearchParams();
       for (const [key, value] of Object.entries(next)) {
-        if (value !== DEFAULTS[key] && value !== "") out.set(key, String(value));
+        if (value !== DEFAULTS[key] && value !== "")
+          out.set(key, String(value));
       }
       setSearchParams(out, { replace });
     },
@@ -83,12 +88,16 @@ export default function UsersPage() {
 
   // Deleting the last row of the last page: step back instead of showing an empty page.
   useEffect(() => {
-    if (data && data.pages > 0 && params.page > data.pages) update({ page: data.pages }, { replace: true });
+    if (data && data.pages > 0 && params.page > data.pages)
+      update({ page: data.pages }, { replace: true });
   }, [data, params.page, update]);
 
   const [pending, setPending] = useState(null);
   const filtersActive =
-    params.q !== "" || params.status !== "all" || params.verified !== "all" || params.role !== "all";
+    params.q !== "" ||
+    params.status !== "all" ||
+    params.verified !== "all" ||
+    params.role !== "all";
 
   return (
     <>
@@ -127,23 +136,39 @@ export default function UsersPage() {
               />
             </div>
           </div>
-          <SelectField label="Status" value={params.status} onChange={(e) => update({ status: e.target.value })}>
+          <SelectField
+            label="Status"
+            value={params.status}
+            onChange={(e) => update({ status: e.target.value })}
+          >
             <option value="all">All</option>
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
           </SelectField>
-          <SelectField label="Email" value={params.verified} onChange={(e) => update({ verified: e.target.value })}>
+          <SelectField
+            label="Email"
+            value={params.verified}
+            onChange={(e) => update({ verified: e.target.value })}
+          >
             <option value="all">All</option>
             <option value="verified">Verified</option>
             <option value="unverified">Unverified</option>
           </SelectField>
-          <SelectField label="Role" value={params.role} onChange={(e) => update({ role: e.target.value })}>
+          <SelectField
+            label="Role"
+            value={params.role}
+            onChange={(e) => update({ role: e.target.value })}
+          >
             <option value="all">All</option>
             <option value="admin">Admin</option>
             <option value="user">User</option>
           </SelectField>
           <div className="filters__sort">
-            <SelectField label="Sort by" value={params.sort} onChange={(e) => update({ sort: e.target.value })}>
+            <SelectField
+              label="Sort by"
+              value={params.sort}
+              onChange={(e) => update({ sort: e.target.value })}
+            >
               <option value="created_at">Joined</option>
               <option value="updated_at">Last updated</option>
               <option value="email">Email</option>
@@ -152,10 +177,15 @@ export default function UsersPage() {
             <button
               type="button"
               className="icon-btn icon-btn--bordered"
-              onClick={() => update({ order: params.order === "asc" ? "desc" : "asc" })}
+              onClick={() =>
+                update({ order: params.order === "asc" ? "desc" : "asc" })
+              }
               aria-label={`Sort order: ${params.order === "asc" ? "ascending" : "descending"}. Switch to ${params.order === "asc" ? "descending" : "ascending"}.`}
             >
-              <Icon name={params.order === "asc" ? "arrow-up" : "arrow-down"} size={18} />
+              <Icon
+                name={params.order === "asc" ? "arrow-up" : "arrow-down"}
+                size={18}
+              />
             </button>
           </div>
         </div>
@@ -174,7 +204,11 @@ export default function UsersPage() {
             <ErrorAlert
               error={query.error}
               action={
-                <Button size="sm" variant="glass" onClick={() => query.refetch()}>
+                <Button
+                  size="sm"
+                  variant="glass"
+                  onClick={() => query.refetch()}
+                >
                   Try again
                 </Button>
               }
@@ -185,20 +219,38 @@ export default function UsersPage() {
         ) : data.items.length === 0 ? (
           <EmptyState
             icon="users"
-            title={filtersActive ? "No users match these filters" : "No users yet"}
-            action={filtersActive ? <Button variant="glass" onClick={clearFilters}>Clear filters</Button> : null}
+            title={
+              filtersActive ? "No users match these filters" : "No users yet"
+            }
+            action={
+              filtersActive ? (
+                <Button variant="glass" onClick={clearFilters}>
+                  Clear filters
+                </Button>
+              ) : null
+            }
           >
-            {filtersActive ? "Try a different search or remove a filter." : "People who register will show up here."}
+            {filtersActive
+              ? "Try a different search or remove a filter."
+              : "People who register will show up here."}
           </EmptyState>
         ) : (
           <>
             {query.isError && (
               <div className="card__pad">
-                <ErrorAlert error={query.error} title="Couldn’t refresh the list" />
+                <ErrorAlert
+                  error={query.error}
+                  title="Couldn’t refresh the list"
+                />
               </div>
             )}
-            <table className={`table ${query.isPlaceholderData ? "is-stale" : ""}`} aria-busy={query.isFetching}>
-              <caption className="sr-only">Users. {formatNumber(data.total)} in total.</caption>
+            <table
+              className={`table ${query.isPlaceholderData ? "is-stale" : ""}`}
+              aria-busy={query.isFetching}
+            >
+              <caption className="sr-only">
+                Users. {formatNumber(data.total)} in total.
+              </caption>
               <thead>
                 <tr>
                   <th scope="col">User</th>
@@ -220,7 +272,8 @@ export default function UsersPage() {
                           <Avatar user={u} size={38} />
                           <span className="user-cell__text">
                             <strong>
-                              {displayName(u)} {isSelf && <Badge tone="accent">You</Badge>}
+                              {displayName(u)}{" "}
+                              {isSelf && <Badge tone="accent">You</Badge>}
                             </strong>
                             <small>{u.email}</small>
                           </span>
@@ -234,7 +287,11 @@ export default function UsersPage() {
                       </td>
                       <td data-label="Joined">{formatDate(u.created_at)}</td>
                       <td className="cell-actions">
-                        <UserMenu user={u} isSelf={isSelf} onAction={(type, user) => setPending({ type, user })} />
+                        <UserMenu
+                          user={u}
+                          isSelf={isSelf}
+                          onAction={(type, user) => setPending({ type, user })}
+                        />
                       </td>
                     </tr>
                   );

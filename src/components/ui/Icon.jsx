@@ -81,7 +81,9 @@ const PATHS = {
       <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
     </>
   ),
-  logout: <path d="M9 4H6a2 2 0 00-2 2v12a2 2 0 002 2h3M16 8l4 4-4 4M20 12H9" />,
+  logout: (
+    <path d="M9 4H6a2 2 0 00-2 2v12a2 2 0 002 2h3M16 8l4 4-4 4M20 12H9" />
+  ),
   sun: (
     <>
       <circle cx="12" cy="12" r="4" />
@@ -115,7 +117,13 @@ const PATHS = {
   sliders: <path d="M4 7h9M17 7h3M4 17h3M11 17h9M13 4v6M7 14v6" />,
 };
 
-export default function Icon({ name, size = 18, label, className = "", ...rest }) {
+export default function Icon({
+  name,
+  size = 18,
+  label,
+  className = "",
+  ...rest
+}) {
   return (
     <svg
       className={`icon ${className}`.trim()}

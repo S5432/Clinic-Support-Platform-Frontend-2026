@@ -10,7 +10,10 @@ export default defineConfig(({ mode }) => {
       strictPort: true,
       proxy: {
         "/api": {
-          target: env.BACKEND_PROXY_TARGET || process.env.BACKEND_PROXY_TARGET || "http://127.0.0.1:8001",
+          target:
+            env.BACKEND_PROXY_TARGET ||
+            process.env.BACKEND_PROXY_TARGET ||
+            "http://127.0.0.1:8001",
           changeOrigin: true,
           secure: false,
         },

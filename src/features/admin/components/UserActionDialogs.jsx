@@ -36,7 +36,14 @@ export default function UserActionDialogs({ pending, onClose, onDone }) {
       if (type === "deactivate") await deactivate.mutateAsync(user.id);
       if (type === "activate") await activate.mutateAsync(user.id);
       if (type === "delete") await remove.mutateAsync(user.id);
-      toast.success(type === "deactivate" ? "User deactivated" : type === "activate" ? "User reactivated" : "User deleted", user.email);
+      toast.success(
+        type === "deactivate"
+          ? "User deactivated"
+          : type === "activate"
+            ? "User reactivated"
+            : "User deleted",
+        user.email,
+      );
       onClose();
       onDone?.(type, user);
     } catch (err) {
@@ -48,7 +55,8 @@ export default function UserActionDialogs({ pending, onClose, onDone }) {
   const copy = {
     deactivate: {
       title: `Deactivate ${name}?`,
-      description: "They’ll be signed out right away and can’t sign in until you reactivate them. Their data is kept.",
+      description:
+        "They’ll be signed out right away and can’t sign in until you reactivate them. Their data is kept.",
       confirm: "Deactivate",
       variant: "danger",
     },
@@ -60,7 +68,8 @@ export default function UserActionDialogs({ pending, onClose, onDone }) {
     },
     delete: {
       title: `Delete ${name} permanently?`,
-      description: "This erases the account and can’t be undone. If you only need to block access, deactivate the user instead.",
+      description:
+        "This erases the account and can’t be undone. If you only need to block access, deactivate the user instead.",
       confirm: "Delete user",
       variant: "danger",
     },

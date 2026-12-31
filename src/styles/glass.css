@@ -1,12 +1,85 @@
-.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--canvas); }
-.aurora span { position: absolute; border-radius: 50%; filter: blur(2px); }
-.aurora span:nth-child(1) { width: 58vmax; height: 58vmax; left: -25vmax; top: -29vmax; background: radial-gradient(circle, var(--aurora-1), transparent 68%); }
-.aurora span:nth-child(2) { width: 50vmax; height: 50vmax; right: -24vmax; top: 2vmax; background: radial-gradient(circle, var(--aurora-2), transparent 70%); }
-.aurora span:nth-child(3) { width: 48vmax; height: 48vmax; left: 22vmax; bottom: -32vmax; background: radial-gradient(circle, var(--aurora-3), transparent 70%); }
-.glass { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-hi); -webkit-backdrop-filter: blur(var(--blur-card)) saturate(145%); backdrop-filter: blur(var(--blur-card)) saturate(145%); }
-.glass--chrome { background:var(--glass-chrome); -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(150%); backdrop-filter: blur(var(--blur-chrome)) saturate(150%); }
-.glass--dialog { background:var(--glass-dialog); -webkit-backdrop-filter:blur(var(--blur-dialog)) saturate(155%); backdrop-filter:blur(var(--blur-dialog)) saturate(155%); }
-.glass--solid { background: var(--glass-solid); -webkit-backdrop-filter: blur(var(--blur-dialog)) saturate(150%); backdrop-filter: blur(var(--blur-dialog)) saturate(150%); }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass,.glass-surface,.day-line { background: var(--glass-solid); } }
-@media (prefers-reduced-transparency: reduce) { .glass,.glass-surface,.day-line { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }
-@media (prefers-contrast: more) { .glass,.glass-surface,.day-line { background: var(--glass-solid); border-color: var(--ink-mute); } }
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--canvas);
+}
+.aurora span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+.aurora span:nth-child(1) {
+  width: 58vmax;
+  height: 58vmax;
+  left: -25vmax;
+  top: -29vmax;
+  background: radial-gradient(circle, var(--aurora-1), transparent 68%);
+}
+.aurora span:nth-child(2) {
+  width: 50vmax;
+  height: 50vmax;
+  right: -24vmax;
+  top: 2vmax;
+  background: radial-gradient(circle, var(--aurora-2), transparent 70%);
+}
+.aurora span:nth-child(3) {
+  width: 48vmax;
+  height: 48vmax;
+  left: 22vmax;
+  bottom: -32vmax;
+  background: radial-gradient(circle, var(--aurora-3), transparent 70%);
+}
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 var(--glass-hi);
+  -webkit-backdrop-filter: blur(var(--blur-card)) saturate(145%);
+  backdrop-filter: blur(var(--blur-card)) saturate(145%);
+}
+.glass--chrome {
+  background: var(--glass-chrome);
+  -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(150%);
+  backdrop-filter: blur(var(--blur-chrome)) saturate(150%);
+}
+.glass--dialog {
+  background: var(--glass-dialog);
+  -webkit-backdrop-filter: blur(var(--blur-dialog)) saturate(155%);
+  backdrop-filter: blur(var(--blur-dialog)) saturate(155%);
+}
+.glass--solid {
+  background: var(--glass-solid);
+  -webkit-backdrop-filter: blur(var(--blur-dialog)) saturate(150%);
+  backdrop-filter: blur(var(--blur-dialog)) saturate(150%);
+}
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .glass,
+  .glass-surface,
+  .day-line {
+    background: var(--glass-solid);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-surface,
+  .day-line {
+    background: var(--glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .glass,
+  .glass-surface,
+  .day-line {
+    background: var(--glass-solid);
+    border-color: var(--ink-mute);
+  }
+}

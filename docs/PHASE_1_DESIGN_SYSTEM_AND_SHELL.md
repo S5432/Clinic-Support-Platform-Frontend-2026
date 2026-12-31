@@ -3,6 +3,7 @@
 **Goal:** the look of the product, built once and reused everywhere. Follow `01_DESIGN_SYSTEM.md`.
 
 ## Tasks
+
 - [x] Define color, type, spacing, radius, blur and motion tokens for light and dark.
 - [x] Draw the logo in SVG variants (full lockup, mark, one-color, light/dark) and add an SVG favicon.
 - [x] Build reusable components: GlassSurface, Button, IconButton, Input, Select, DatePicker, Checkbox, Switch, Tabs, Dialog, ConfirmDialog, Drawer, Toast, Tooltip, DataTable, StatusBadge, StatCard, DayLine, EmptyState, ErrorState, Skeleton, LanguageSwitcher.
@@ -15,12 +16,13 @@
 - [x] Add axe accessibility, reduced-motion and 360/768/1440 viewport screenshot-attachment browser checks.
 
 ## Navigation
-| Workspace | Items |
-|---|---|
-| Patient `/app` | Dashboard, Book, Appointments, Support, Help, Notifications, Profile |
-| Staff `/staff` | Dashboard, Appointments, Requests, Escalations, Leads, Knowledge |
-| Doctor `/doctor` | Schedule, Appointments, Escalations, Leads, Knowledge |
-| Admin `/admin` | Dashboard, Clinic, Services, Schedules, Users, Roles, Knowledge, Privacy, Launch |
+
+| Workspace        | Items                                                                            |
+| ---------------- | -------------------------------------------------------------------------------- |
+| Patient `/app`   | Dashboard, Book, Appointments, Support, Help, Notifications, Profile             |
+| Staff `/staff`   | Dashboard, Appointments, Requests, Escalations, Leads, Knowledge                 |
+| Doctor `/doctor` | Schedule, Appointments, Escalations, Leads, Knowledge                            |
+| Admin `/admin`   | Dashboard, Clinic, Services, Schedules, Users, Roles, Knowledge, Privacy, Launch |
 
 `super_admin` uses the admin workspace. The backend remains authoritative for every permission decision.
 
@@ -40,6 +42,7 @@ npm run test:e2e
 The browser suite includes axe WCAG 2.1 AA checks for both the authenticated app shell and the development component gallery, checks both themes, and attaches viewport captures at 360, 768 and 1440 px. Dialog keyboard behavior and workspace-role mapping have unit tests. German locale is included in the supported language set; verify long labels on the app shell after signing in with test roles.
 
 ## Done when
+
 - [ ] Local lint, typecheck, unit tests, production build and Playwright checks pass.
 - [ ] All components work in both themes and pass axe checks.
 - [ ] Long German labels do not break layouts at 360, 768 and 1440 px.
@@ -57,8 +60,8 @@ The owner reported two Playwright failures after the Phase 1 run. This Phase 2 P
 
 Re-run `npm run test:e2e` locally to verify these regression fixes in the owner's browser environment.
 
-
 ### Regression fixes carried into Phase 3
+
 - The development component gallery is eagerly loaded only in development and its Playwright web server is always started fresh to avoid stale-server reuse.
 - Profile phone input keeps the accessible label exactly “Phone number”; optionality is communicated by helper text instead of changing the label.
 - Invitation preview accepts the backend response body and a conventional `data` envelope for API gateway compatibility.

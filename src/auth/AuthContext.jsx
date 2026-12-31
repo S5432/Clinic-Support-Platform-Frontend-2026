@@ -1,24 +1,55 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { http } from "../api/http.js";
 import * as authApi from "../api/auth.js";
 
 const AuthContext = createContext(null);
 
-const SIGNED_OUT = { status: "unauthenticated", user: null, bootError: null, sessionExpired: false, signedOut: true };
+const SIGNED_OUT = {
+  status: "unauthenticated",
+  user: null,
+  bootError: null,
+  sessionExpired: false,
+  signedOut: true,
+};
 
 export function AuthProvider({ children }) {
   const queryClient = useQueryClient();
-  const [state, setState] = useState({ status: "loading", user: null, bootError: null, sessionExpired: false, signedOut: false });
+  const [state, setState] = useState({
+    status: "loading",
+    user: null,
+    bootError: null,
+    sessionExpired: false,
+    signedOut: false,
+  });
   const [mfaChallenge, setMfaChallenge] = useState(null);
 
   const boot = useCallback(async () => {
     setState((s) => ({ ...s, status: "loading", bootError: null }));
     try {
       const user = await authApi.restoreSession();
-      setState({ status: user ? "authenticated" : "unauthenticated", user, bootError: null, sessionExpired: false, signedOut: false });
+      setState({
+        status: user ? "authenticated" : "unauthenticated",
+        user,
+        bootError: null,
+        sessionExpired: false,
+        signedOut: false,
+      });
     } catch (err) {
-      setState({ status: "error", user: null, bootError: err, sessionExpired: false, signedOut: false });
+      setState({
+        status: "error",
+        user: null,
+        bootError: err,
+        sessionExpired: false,
+        signedOut: false,
+      });
     }
   }, []);
 
@@ -30,7 +61,13 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     http.setSessionExpiredHandler(() => {
       queryClient.clear();
-      setState({ status: "unauthenticated", user: null, bootError: null, sessionExpired: true, signedOut: false });
+      setState({
+        status: "unauthenticated",
+        user: null,
+        bootError: null,
+        sessionExpired: true,
+        signedOut: false,
+      });
     });
     return () => http.setSessionExpiredHandler(null);
   }, [queryClient]);
@@ -42,20 +79,37 @@ export function AuthProvider({ children }) {
       return { mfaRequired: true };
     }
     setMfaChallenge(null);
-    setState({ status: "authenticated", user: result.user, bootError: null, sessionExpired: false, signedOut: false });
+    setState({
+      status: "authenticated",
+      user: result.user,
+      bootError: null,
+      sessionExpired: false,
+      signedOut: false,
+    });
     return { mfaRequired: false, user: result.user };
   }, []);
 
-  const verifyMfa = useCallback(async (code) => {
-    if (!mfaChallenge?.mfa_token) throw new Error("Your sign-in challenge has expired. Start again.");
-    const user = await authApi.verifyMfa(mfaChallenge.mfa_token, code);
-    setMfaChallenge(null);
-    setState({ status: "authenticated", user, bootError: null, sessionExpired: false, signedOut: false });
-    return user;
-  }, [mfaChallenge]);
+  const verifyMfa = useCallback(
+    async (code) => {
+      if (!mfaChallenge?.mfa_token)
+        throw new Error("Your sign-in challenge has expired. Start again.");
+      const user = await authApi.verifyMfa(mfaChallenge.mfa_token, code);
+      setMfaChallenge(null);
+      setState({
+        status: "authenticated",
+        user,
+        bootError: null,
+        sessionExpired: false,
+        signedOut: false,
+      });
+      return user;
+    },
+    [mfaChallenge],
+  );
 
   const resendMfa = useCallback(async () => {
-    if (!mfaChallenge?.mfa_token) throw new Error("Your sign-in challenge has expired. Start again.");
+    if (!mfaChallenge?.mfa_token)
+      throw new Error("Your sign-in challenge has expired. Start again.");
     const challenge = await authApi.resendMfa(mfaChallenge.mfa_token);
     setMfaChallenge(challenge);
     return challenge;
@@ -84,7 +138,22 @@ export function AuthProvider({ children }) {
       status: state.status,
       user: state.user,
       isAuthenticated: state.status === "authenticated",
-      isAdmin: Boolean(state.user?.is_admin || state.user?.roles?.some((role) => ["admin", "super_admin"].includes(String(typeof role === "string" ? role : role?.name ?? role?.code ?? role?.role_name ?? role?.role ?? "").toLowerCase()))), // display only - the server enforces permissions
+      isAdmin: Boolean(
+        state.user?.is_admin ||
+        state.user?.roles?.some((role) =>
+          ["admin", "super_admin"].includes(
+            String(
+              typeof role === "string"
+                ? role
+                : (role?.name ??
+                    role?.code ??
+                    role?.role_name ??
+                    role?.role ??
+                    ""),
+            ).toLowerCase(),
+          ),
+        ),
+      ), // display only - the server enforces permissions
       bootError: state.bootError,
       sessionExpired: state.sessionExpired,
       signedOut: state.signedOut,
@@ -98,7 +167,18 @@ export function AuthProvider({ children }) {
       signOutEverywhere,
       setUser,
     }),
-    [state, boot, login, verifyMfa, resendMfa, clearMfaChallenge, mfaChallenge, signOut, signOutEverywhere, setUser],
+    [
+      state,
+      boot,
+      login,
+      verifyMfa,
+      resendMfa,
+      clearMfaChallenge,
+      mfaChallenge,
+      signOut,
+      signOutEverywhere,
+      setUser,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

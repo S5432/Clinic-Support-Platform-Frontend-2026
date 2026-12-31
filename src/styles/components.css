@@ -12,7 +12,11 @@
   font-size: var(--fs-md);
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.12s var(--ease), background 0.15s, box-shadow 0.15s, border-color 0.15s;
+  transition:
+    transform 0.12s var(--ease),
+    background 0.15s,
+    box-shadow 0.15s,
+    border-color 0.15s;
 }
 .btn:active:not(:disabled) {
   transform: translateY(1px);
@@ -31,10 +35,14 @@
 .btn--primary {
   color: var(--accent-ink);
   background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
-  box-shadow: 0 8px 22px -10px rgba(227, 154, 46, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 8px 22px -10px rgba(227, 154, 46, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 .btn--primary:hover:not(:disabled) {
-  box-shadow: 0 10px 26px -8px rgba(227, 154, 46, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 10px 26px -8px rgba(227, 154, 46, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
   filter: brightness(1.04);
 }
 .btn--glass {
@@ -76,7 +84,9 @@
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--ink-soft);
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 .icon-btn:hover:not(:disabled) {
   background: var(--hover);
@@ -160,7 +170,9 @@
   border-radius: var(--radius-md);
   background: var(--field-bg);
   color: var(--ink);
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 .input::placeholder {
   color: var(--ink-mute);
@@ -392,7 +404,12 @@
 
 .skeleton {
   display: inline-block;
-  background: linear-gradient(90deg, var(--hover), var(--glass-hi), var(--hover));
+  background: linear-gradient(
+    90deg,
+    var(--hover),
+    var(--glass-hi),
+    var(--hover)
+  );
   background-size: 200% 100%;
   animation: shimmer 1.6s ease-in-out infinite;
 }

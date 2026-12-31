@@ -8,6 +8,6 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{js,jsx,ts,tsx}"],
     clearMocks: true,
-    restoreMocks: true
-  }
+    restoreMocks: true,
+  },
 });

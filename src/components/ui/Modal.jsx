@@ -1,9 +1,19 @@
 import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 
-const FOCUSABLE = 'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
+const FOCUSABLE =
+  'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-export default function Modal({ open, onClose, title, description, children, footer, dismissible = true, tone = "default" }) {
+export default function Modal({
+  open,
+  onClose,
+  title,
+  description,
+  children,
+  footer,
+  dismissible = true,
+  tone = "default",
+}) {
   const panelRef = useRef(null);
   const closeRef = useRef(onClose);
   const titleId = useId();
@@ -20,7 +30,11 @@ export default function Modal({ open, onClose, title, description, children, foo
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    (panel.querySelector("[data-autofocus]") ?? panel.querySelector(FOCUSABLE) ?? panel).focus();
+    (
+      panel.querySelector("[data-autofocus]") ??
+      panel.querySelector(FOCUSABLE) ??
+      panel
+    ).focus();
 
     function onKeyDown(e) {
       if (e.key === "Escape" && dismissible) {

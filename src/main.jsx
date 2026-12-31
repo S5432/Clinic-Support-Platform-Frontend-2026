@@ -28,7 +28,9 @@ const queryClient = new QueryClient({
       staleTime: 15_000,
       refetchOnWindowFocus: false,
       // Never retry a 4xx (it will fail the same way); retry network / 5xx twice.
-      retry: (failureCount, error) => !(isApiError(error) && error.status >= 400 && error.status < 500) && failureCount < 2,
+      retry: (failureCount, error) =>
+        !(isApiError(error) && error.status >= 400 && error.status < 500) &&
+        failureCount < 2,
     },
     mutations: { retry: false },
   },

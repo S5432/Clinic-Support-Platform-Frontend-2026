@@ -4,7 +4,14 @@
   try {
     var pref = localStorage.getItem("carelingua.theme") || "system";
     var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    theme = pref === "light" ? "light" : pref === "dark" ? "dark" : prefersDark ? "dark" : "light";
+    theme =
+      pref === "light"
+        ? "light"
+        : pref === "dark"
+          ? "dark"
+          : prefersDark
+            ? "dark"
+            : "light";
   } catch (e) {
     /* storage blocked: fall back to light */
   }

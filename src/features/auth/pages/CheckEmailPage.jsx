@@ -56,7 +56,8 @@ export default function CheckEmailPage() {
       setSent(false);
       setError(err);
       const wait = retryAfterOf(err);
-      if (wait || err?.status === 429) startCooldown(wait || env.RESEND_COOLDOWN_SECONDS);
+      if (wait || err?.status === 429)
+        startCooldown(wait || env.RESEND_COOLDOWN_SECONDS);
     } finally {
       setSending(false);
     }
@@ -64,19 +65,39 @@ export default function CheckEmailPage() {
 
   return (
     <>
-      <AuthHeading title={t("auth.checkEmailTitle", "Check your email")} icon={<Icon name="mail" size={26} />}>
+      <AuthHeading
+        title={t("auth.checkEmailTitle", "Check your email")}
+        icon={<Icon name="mail" size={26} />}
+      >
         {knownEmail ? (
           <>
-            {justRegistered ? t("auth.verificationSentTo", "We sent a confirmation link to ") : t("auth.verificationPending", "Your address isn’t verified yet. Open the link we sent to ")}
-            <strong>{knownEmail}</strong>. {t("auth.verificationActivate", "Open it to activate your account.")}
+            {justRegistered
+              ? t("auth.verificationSentTo", "We sent a confirmation link to ")
+              : t(
+                  "auth.verificationPending",
+                  "Your address isn’t verified yet. Open the link we sent to ",
+                )}
+            <strong>{knownEmail}</strong>.{" "}
+            {t(
+              "auth.verificationActivate",
+              "Open it to activate your account.",
+            )}
           </>
         ) : (
-          t("auth.checkEmailDescription", "Open the confirmation link we emailed you to activate your account. Didn’t get it? Request a new one below.")
+          t(
+            "auth.checkEmailDescription",
+            "Open the confirmation link we emailed you to activate your account. Didn’t get it? Request a new one below.",
+          )
         )}
       </AuthHeading>
 
       {sent && (
-        <Alert tone="success">{t("auth.resendVerificationNeutral", "If that address has an unverified account, a new link is on its way. Check your spam folder too.")}</Alert>
+        <Alert tone="success">
+          {t(
+            "auth.resendVerificationNeutral",
+            "If that address has an unverified account, a new link is on its way. Check your spam folder too.",
+          )}
+        </Alert>
       )}
       <ErrorAlert error={error} />
 
@@ -92,8 +113,16 @@ export default function CheckEmailPage() {
             error={fieldError}
           />
         )}
-        <Button type="submit" variant="glass" block loading={sending} disabled={cooldown.active}>
-          {cooldown.active ? `${t("auth.resendAvailableIn", "Resend available in")} ${formatDuration(cooldown.remaining)}` : t("auth.resendVerification", "Resend verification email")}
+        <Button
+          type="submit"
+          variant="glass"
+          block
+          loading={sending}
+          disabled={cooldown.active}
+        >
+          {cooldown.active
+            ? `${t("auth.resendAvailableIn", "Resend available in")} ${formatDuration(cooldown.remaining)}`
+            : t("auth.resendVerification", "Resend verification email")}
         </Button>
       </form>
 

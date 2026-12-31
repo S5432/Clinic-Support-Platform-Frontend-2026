@@ -151,12 +151,7 @@
   "booking": {
     "title": "Agendar uma consulta",
     "subtitle": "Escolha um serviço, clínica, horário disponível e confirme sua visita.",
-    "steps": [
-      "Serviço",
-      "Clínica e médico",
-      "Horário",
-      "Confirmar"
-    ],
+    "steps": ["Serviço", "Clínica e médico", "Horário", "Confirmar"],
     "chooseService": "Escolha um serviço",
     "location": "Local da clínica",
     "doctor": "Médico",

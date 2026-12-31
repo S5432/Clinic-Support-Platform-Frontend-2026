@@ -29,14 +29,14 @@ The ZIP excludes `node_modules`; run `npm install` and retain the generated `pac
 
 ## Environment
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `VITE_API_BASE_URL` | `/api/v1` | Public API base URL |
-| `VITE_DEFAULT_LOCALE` | `en` | Initial locale: `en`, `pt-BR`, `de`, `nl`, `es` |
-| `VITE_AUTH_MODE` | `body` | `body` bearer token or `cookie` + CSRF mode |
-| `VITE_TOKEN_STORAGE` | `memory` | `memory` or `session` (body mode only) |
-| `VITE_REQUEST_TIMEOUT_MS` | `20000` | API request timeout |
-| `BACKEND_PROXY_TARGET` | `http://127.0.0.1:8001` | Vite development proxy target (not a browser secret) |
+| Variable                  | Default                 | Purpose                                              |
+| ------------------------- | ----------------------- | ---------------------------------------------------- |
+| `VITE_API_BASE_URL`       | `/api/v1`               | Public API base URL                                  |
+| `VITE_DEFAULT_LOCALE`     | `en`                    | Initial locale: `en`, `pt-BR`, `de`, `nl`, `es`      |
+| `VITE_AUTH_MODE`          | `body`                  | `body` bearer token or `cookie` + CSRF mode          |
+| `VITE_TOKEN_STORAGE`      | `memory`                | `memory` or `session` (body mode only)               |
+| `VITE_REQUEST_TIMEOUT_MS` | `20000`                 | API request timeout                                  |
+| `BACKEND_PROXY_TARGET`    | `http://127.0.0.1:8001` | Vite development proxy target (not a browser secret) |
 
 Every `VITE_*` value is public and compiled into the browser bundle. Do not put secrets, credentials, tokens or health data in these variables.
 
@@ -70,11 +70,9 @@ Reusable primitives live in `src/design-system/components`; workspace navigation
 - Cookie mode must only be enabled after confirming backend cookie attributes, CSRF response shape and CORS settings.
 - Phase 1 workspace pages are shell placeholders. Patient booking, clinical records, support workflows, schedules and admin clinic operations are implemented in later phases.
 
-
 ## Phase 2 delivery status
 
 Phase 2 is split into two independently verifiable deliveries. Part 1 implements patient registration, email verification/resend, password login, email MFA login, forgot password and reset password. Part 2 implements invitation preview/acceptance, profile editing, password change, MFA enable/disable, active sessions, session revocation and sign out everywhere. The local FastAPI backend is expected at port `8001` through the Vite `/api` proxy.
-
 
 ## Phase 2 Part 1
 
@@ -86,7 +84,6 @@ Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm ru
 
 **Dependency audit note:** The owner reported 8 npm audit findings (3 moderate, 3 high, 2 critical) after installing dependencies. Do not run `npm audit fix --force` blindly; inspect `npm audit` and assess breaking upgrades separately before deployment.
 
-
 ## Phase 2 Part 2
 
 - Invitation acceptance previews the invited email, role and expiry before accepting the one-time token. Staff passwords must be 12–128 characters.
@@ -96,6 +93,10 @@ Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm ru
 
 Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e` and `npm run build`. Playwright starts its own Vite server at `http://127.0.0.1:5174`; the normal `npm run dev` server remains at port `5173`. Start the backend on port `8001` for `npm run api:types` and live API testing.
 
-
 ## Phase 3 Part 1
+
 The patient dashboard now reads `/dashboard/me`; the booking flow integrates the backend appointment catalog, clinic locations, eligible doctors, weekly availability, temporary holds and booking confirmation. See `docs/PHASE_3_PATIENT_BOOKING.md` for the Part 1/Part 2 boundary and API sequence. Backend API base remains port 8001 in local development.
+
+## Phase 3 Part 2 — patient appointment management
+
+This delivery adds patient upcoming/past/all appointment views, appointment detail and history, eligibility-gated cancellation and rescheduling, and late requests that remain pending staff review. See `docs/PHASE_3_PART_2_IMPLEMENTATION.md` and `docs/PHASE_3_PATIENT_BOOKING.md`.

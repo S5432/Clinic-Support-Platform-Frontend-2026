@@ -2,7 +2,15 @@ import { pageItems } from "../../utils/navigation.js";
 import { formatNumber } from "../../utils/format.js";
 import Icon from "./Icon.jsx";
 
-export default function Pagination({ page, pages, total, pageSize, onPage, noun = "users", disabled = false }) {
+export default function Pagination({
+  page,
+  pages,
+  total,
+  pageSize,
+  onPage,
+  noun = "users",
+  disabled = false,
+}) {
   if (!total) return null;
   const from = (page - 1) * pageSize + 1;
   const to = Math.min(page * pageSize, total);
@@ -10,12 +18,19 @@ export default function Pagination({ page, pages, total, pageSize, onPage, noun 
   return (
     <nav className="pagination" aria-label="Pagination">
       <p className="pagination__summary">
-        Showing {formatNumber(from)}–{formatNumber(to)} of {formatNumber(total)} {noun}
+        Showing {formatNumber(from)}–{formatNumber(to)} of {formatNumber(total)}{" "}
+        {noun}
       </p>
       {pages > 1 && (
         <ul className="pagination__list">
           <li>
-            <button type="button" className="page-btn" onClick={() => onPage(page - 1)} disabled={disabled || page <= 1} aria-label="Previous page">
+            <button
+              type="button"
+              className="page-btn"
+              onClick={() => onPage(page - 1)}
+              disabled={disabled || page <= 1}
+              aria-label="Previous page"
+            >
               <Icon name="chevron-left" size={16} />
             </button>
           </li>
@@ -40,7 +55,13 @@ export default function Pagination({ page, pages, total, pageSize, onPage, noun 
             ),
           )}
           <li>
-            <button type="button" className="page-btn" onClick={() => onPage(page + 1)} disabled={disabled || page >= pages} aria-label="Next page">
+            <button
+              type="button"
+              className="page-btn"
+              onClick={() => onPage(page + 1)}
+              disabled={disabled || page >= pages}
+              aria-label="Next page"
+            >
               <Icon name="chevron-right" size={16} />
             </button>
           </li>

@@ -4,7 +4,11 @@ import { getMe } from "./users.js";
 import { env } from "../config/env.js";
 
 export async function login(email, password) {
-  const res = await http.post("/auth/login", { email: email.trim(), password }, { auth: false });
+  const res = await http.post(
+    "/auth/login",
+    { email: email.trim(), password },
+    { auth: false },
+  );
   // A 202 response is an MFA challenge, not an authenticated session. Keep its
   // opaque token in AuthContext memory only; never persist it with session tokens.
   if (res?.mfa_required) return { mfaRequired: true, challenge: res };
@@ -12,21 +16,38 @@ export async function login(email, password) {
   return { mfaRequired: false, user: res.user };
 }
 
-export const register = ({ email, password, fullName, preferredLanguage, timezone, acceptPrivacyNotice, marketingOptIn }) =>
-  http.post("/auth/register", {
-    email: email.trim(),
-    password,
-    full_name: fullName.trim(),
-    preferred_language: preferredLanguage,
-    timezone,
-    accept_privacy_notice: Boolean(acceptPrivacyNotice),
-    marketing_opt_in: Boolean(marketingOptIn),
-  }, { auth: false });
+export const register = ({
+  email,
+  password,
+  fullName,
+  preferredLanguage,
+  timezone,
+  acceptPrivacyNotice,
+  marketingOptIn,
+}) =>
+  http.post(
+    "/auth/register",
+    {
+      email: email.trim(),
+      password,
+      full_name: fullName.trim(),
+      preferred_language: preferredLanguage,
+      timezone,
+      accept_privacy_notice: Boolean(acceptPrivacyNotice),
+      marketing_opt_in: Boolean(marketingOptIn),
+    },
+    { auth: false },
+  );
 
-export const verifyEmail = (token) => http.post("/auth/verify-email", { token }, { auth: false });
+export const verifyEmail = (token) =>
+  http.post("/auth/verify-email", { token }, { auth: false });
 
 export async function verifyMfa(mfaToken, code) {
-  const result = await http.post("/auth/mfa/verify", { mfa_token: mfaToken, code }, { auth: false });
+  const result = await http.post(
+    "/auth/mfa/verify",
+    { mfa_token: mfaToken, code },
+    { auth: false },
+  );
   if (env.AUTH_MODE === "body") tokenStore.set(result);
   return result.user;
 }
@@ -44,12 +65,21 @@ export const disableMfa = (password) =>
   http.post("/auth/mfa/disable", { password });
 
 export const resendVerification = (email) =>
-  http.post("/auth/resend-verification", { email: email.trim() }, { auth: false });
+  http.post(
+    "/auth/resend-verification",
+    { email: email.trim() },
+    { auth: false },
+  );
 
-export const forgotPassword = (email) => http.post("/auth/forgot-password", { email: email.trim() }, { auth: false });
+export const forgotPassword = (email) =>
+  http.post("/auth/forgot-password", { email: email.trim() }, { auth: false });
 
 export const resetPassword = (token, newPassword) =>
-  http.post("/auth/reset-password", { token, new_password: newPassword }, { auth: false });
+  http.post(
+    "/auth/reset-password",
+    { token, new_password: newPassword },
+    { auth: false },
+  );
 
 /** The response holds a NEW token pair for this device - the old tokens are already dead. */
 export async function changePassword(currentPassword, newPassword) {
@@ -62,7 +92,8 @@ export async function changePassword(currentPassword, newPassword) {
 
 export async function logout() {
   try {
-    if (env.AUTH_MODE === "cookie" || tokenStore.hasRefresh()) await http.post("/auth/logout");
+    if (env.AUTH_MODE === "cookie" || tokenStore.hasRefresh())
+      await http.post("/auth/logout");
   } catch {
     /* always clear local tokens, even if the call fails */
   } finally {
@@ -85,7 +116,8 @@ export function verifyEmailOnce(token) {
     verifyCalls.set(token, call);
     // A definitive answer (success / expired link) is cached; transient failures can be retried.
     call.catch((err) => {
-      if (!(isApiError(err) && err.code === "INVALID_VERIFICATION_TOKEN")) verifyCalls.delete(token);
+      if (!(isApiError(err) && err.code === "INVALID_VERIFICATION_TOKEN"))
+        verifyCalls.delete(token);
     });
   }
   return verifyCalls.get(token);
@@ -105,7 +137,12 @@ export function restoreSession() {
         await http.refreshTokens();
         return await getMe();
       } catch (err) {
-        if (isApiError(err) && err.status >= 400 && err.status < 500 && err.code !== "RATE_LIMIT_EXCEEDED") {
+        if (
+          isApiError(err) &&
+          err.status >= 400 &&
+          err.status < 500 &&
+          err.code !== "RATE_LIMIT_EXCEEDED"
+        ) {
           tokenStore.clear();
           return null;
         }

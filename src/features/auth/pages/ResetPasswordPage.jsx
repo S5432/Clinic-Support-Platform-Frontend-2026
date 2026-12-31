@@ -7,7 +7,11 @@ import { fieldErrors, isApiError, retryAfterOf } from "../../../api/errors.js";
 import { useCountdown } from "../../../hooks/useCountdown.js";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
 import { useUrlToken } from "../../../hooks/useUrlToken.js";
-import { compact, validateConfirm, validateNewPassword } from "../../../utils/validators.js";
+import {
+  compact,
+  validateConfirm,
+  validateNewPassword,
+} from "../../../utils/validators.js";
 import { formatDuration } from "../../../utils/format.js";
 import { PasswordField } from "../../../components/ui/Field.jsx";
 import PasswordStrength from "../../../components/ui/PasswordStrength.jsx";
@@ -28,7 +32,8 @@ export default function ResetPasswordPage() {
   const [submitting, setSubmitting] = useState(false);
   const wait = useCountdown();
 
-  const onChange = (name) => (e) => setValues((v) => ({ ...v, [name]: e.target.value }));
+  const onChange = (name) => (e) =>
+    setValues((v) => ({ ...v, [name]: e.target.value }));
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -45,17 +50,22 @@ export default function ResetPasswordPage() {
     try {
       await resetPassword(token, values.password);
       // The server signed out every session; there is no automatic login.
-      navigate("/login", { replace: true, state: { notice: "Password updated. Sign in with your new password." } });
+      navigate("/login", {
+        replace: true,
+        state: { notice: "Password updated. Sign in with your new password." },
+      });
     } catch (err) {
       if (isApiError(err) && err.code === "INVALID_PASSWORD_RESET_TOKEN") {
         setTokenInvalid(true);
         return;
       }
       const server = fieldErrors(err);
-      if (server.new_password) setErrors({ password: server.new_password }); // a rejected attempt does not burn the token
+      if (server.new_password)
+        setErrors({ password: server.new_password }); // a rejected attempt does not burn the token
       else setFormError(err);
       const seconds = retryAfterOf(err);
-      if (seconds || err?.status === 429) wait.start(seconds || env.RESEND_COOLDOWN_SECONDS);
+      if (seconds || err?.status === 429)
+        wait.start(seconds || env.RESEND_COOLDOWN_SECONDS);
     } finally {
       setSubmitting(false);
     }
@@ -64,8 +74,14 @@ export default function ResetPasswordPage() {
   if (tokenInvalid) {
     return (
       <>
-        <AuthHeading title={t("auth.invalidResetTitle", "This link is no longer valid")} icon={<Icon name="alert" size={28} />}>
-          {t("auth.invalidResetDescription", "The reset link has expired or was already used. Request a new one to continue.")}
+        <AuthHeading
+          title={t("auth.invalidResetTitle", "This link is no longer valid")}
+          icon={<Icon name="alert" size={28} />}
+        >
+          {t(
+            "auth.invalidResetDescription",
+            "The reset link has expired or was already used. Request a new one to continue.",
+          )}
         </AuthHeading>
         <ButtonLink to="/forgot-password" block>
           {t("auth.requestNewReset", "Request a new reset link")}
@@ -76,8 +92,15 @@ export default function ResetPasswordPage() {
 
   return (
     <>
-      <AuthHeading title={t("auth.resetTitle", "Choose a new password")}>{t("auth.resetDescription", "You’ll be signed out everywhere and asked to sign in again.")}</AuthHeading>
-      <ErrorAlert error={formError}>{wait.active && <>Try again in {formatDuration(wait.remaining)}.</>}</ErrorAlert>
+      <AuthHeading title={t("auth.resetTitle", "Choose a new password")}>
+        {t(
+          "auth.resetDescription",
+          "You’ll be signed out everywhere and asked to sign in again.",
+        )}
+      </AuthHeading>
+      <ErrorAlert error={formError}>
+        {wait.active && <>Try again in {formatDuration(wait.remaining)}.</>}
+      </ErrorAlert>
 
       <form className="form" onSubmit={onSubmit} noValidate>
         <div>

@@ -1,6 +1,8 @@
 /** Shared frontend contracts for the backend health endpoints. */
 export type HealthState = "ok" | "not_ready" | "unreachable";
-export interface HealthLiveResponse { status: string }
+export interface HealthLiveResponse {
+  status: string;
+}
 export interface HealthReadyResponse {
   status: HealthState | string;
   database: string;

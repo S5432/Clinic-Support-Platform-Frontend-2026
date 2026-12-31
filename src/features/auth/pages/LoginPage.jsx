@@ -3,10 +3,20 @@ import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../../auth/AuthContext.jsx";
 import { env } from "../../../config/env.js";
-import { errorMessage, fieldErrors, isApiError, requestIdOf, retryAfterOf } from "../../../api/errors.js";
+import {
+  errorMessage,
+  fieldErrors,
+  isApiError,
+  requestIdOf,
+  retryAfterOf,
+} from "../../../api/errors.js";
 import { useCountdown } from "../../../hooks/useCountdown.js";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
-import { compact, validateEmail, validateRequired } from "../../../utils/validators.js";
+import {
+  compact,
+  validateEmail,
+  validateRequired,
+} from "../../../utils/validators.js";
 import { formatDuration } from "../../../utils/format.js";
 import { PasswordField, TextField } from "../../../components/ui/Field.jsx";
 import Button from "../../../components/ui/Button.jsx";
@@ -27,7 +37,8 @@ export default function LoginPage() {
   const lock = useCountdown();
 
   const notice = location.state?.notice;
-  const onChange = (name) => (e) => setValues((v) => ({ ...v, [name]: e.target.value }));
+  const onChange = (name) => (e) =>
+    setValues((v) => ({ ...v, [name]: e.target.value }));
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -56,7 +67,12 @@ export default function LoginPage() {
       }
       setErrors(fieldErrors(err));
       setFormError(err);
-      if (isApiError(err) && (err.code === "TOO_MANY_LOGIN_ATTEMPTS" || err.code === "TOO_MANY_MFA_REQUESTS" || err.code === "RATE_LIMIT_EXCEEDED")) {
+      if (
+        isApiError(err) &&
+        (err.code === "TOO_MANY_LOGIN_ATTEMPTS" ||
+          err.code === "TOO_MANY_MFA_REQUESTS" ||
+          err.code === "RATE_LIMIT_EXCEEDED")
+      ) {
         lock.start(retryAfterOf(err) || env.RESEND_COOLDOWN_SECONDS);
       }
     } finally {
@@ -69,10 +85,19 @@ export default function LoginPage() {
 
   return (
     <>
-      <AuthHeading title={t("auth.signIn", "Sign in")}>{t("auth.loginDescription", "Welcome back. Enter your details to continue.")}</AuthHeading>
+      <AuthHeading title={t("auth.signIn", "Sign in")}>
+        {t(
+          "auth.loginDescription",
+          "Welcome back. Enter your details to continue.",
+        )}
+      </AuthHeading>
 
       {notice && <Alert tone="success">{notice}</Alert>}
-      {sessionExpired && !notice && <Alert tone="info">Your session expired. Sign in again to continue.</Alert>}
+      {sessionExpired && !notice && (
+        <Alert tone="info">
+          Your session expired. Sign in again to continue.
+        </Alert>
+      )}
 
       {showFormError && (
         <Alert
@@ -117,7 +142,9 @@ export default function LoginPage() {
           </Link>
         </div>
         <Button type="submit" block loading={submitting} disabled={lock.active}>
-          {lock.active ? `${t("auth.tryAgainIn", "Try again in")} ${formatDuration(lock.remaining)}` : t("auth.signIn", "Sign in")}
+          {lock.active
+            ? `${t("auth.tryAgainIn", "Try again in")} ${formatDuration(lock.remaining)}`
+            : t("auth.signIn", "Sign in")}
         </Button>
       </form>
 

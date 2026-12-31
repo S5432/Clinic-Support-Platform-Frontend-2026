@@ -1,6 +1,18 @@
-export default function GlassCard({ as: Tag = "section", title, description, actions, padded = true, className = "", children, ...rest }) {
+export default function GlassCard({
+  as: Tag = "section",
+  title,
+  description,
+  actions,
+  padded = true,
+  className = "",
+  children,
+  ...rest
+}) {
   return (
-    <Tag className={`glass card ${padded ? "" : "card--flush"} ${className}`.trim()} {...rest}>
+    <Tag
+      className={`glass card ${padded ? "" : "card--flush"} ${className}`.trim()}
+      {...rest}
+    >
       {(title || actions) && (
         <header className="card__header">
           <div>

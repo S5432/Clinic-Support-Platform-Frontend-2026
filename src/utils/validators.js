@@ -9,14 +9,17 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export function validateEmail(value) {
   const v = value.trim();
   if (!v) return "Enter your email address.";
-  if (v.length > 320 || !EMAIL_RE.test(v)) return "Enter a valid email address.";
+  if (v.length > 320 || !EMAIL_RE.test(v))
+    return "Enter a valid email address.";
   return "";
 }
 
 export function validateNewPassword(value) {
   if (!value) return "Enter a password.";
-  if (value.length < PASSWORD_MIN) return `Use at least ${PASSWORD_MIN} characters.`;
-  if (value.length > PASSWORD_MAX) return `Use ${PASSWORD_MAX} characters or fewer.`;
+  if (value.length < PASSWORD_MIN)
+    return `Use at least ${PASSWORD_MIN} characters.`;
+  if (value.length > PASSWORD_MAX)
+    return `Use ${PASSWORD_MAX} characters or fewer.`;
   return "";
 }
 
@@ -31,12 +34,16 @@ export function validateConfirm(password, confirm) {
 }
 
 export function validateName(value) {
-  return value.trim().length > NAME_MAX ? `Use ${NAME_MAX} characters or fewer.` : "";
+  return value.trim().length > NAME_MAX
+    ? `Use ${NAME_MAX} characters or fewer.`
+    : "";
 }
 
 /** Drop empty messages: the result is empty when the form is valid. */
 export function compact(errors) {
-  return Object.fromEntries(Object.entries(errors).filter(([, message]) => Boolean(message)));
+  return Object.fromEntries(
+    Object.entries(errors).filter(([, message]) => Boolean(message)),
+  );
 }
 
 /** UI hint only - the server only enforces the length rule. */
@@ -45,7 +52,9 @@ export function passwordStrength(password) {
   if (password.length < PASSWORD_MIN) return { score: 1, label: "Too short" };
   let score = 1;
   if (password.length >= 12) score += 1;
-  const classes = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((re) => re.test(password)).length;
+  const classes = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((re) =>
+    re.test(password),
+  ).length;
   if (classes >= 3) score += 1;
   if (password.length >= 16 && classes >= 3) score += 1;
   const labels = ["", "Weak", "Fair", "Good", "Strong"];

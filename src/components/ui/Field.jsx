@@ -1,11 +1,21 @@
 import { useId, useState } from "react";
 import Icon from "./Icon.jsx";
 
-export function TextField({ label, error, hint, optional = false, trailing, className = "", ...input }) {
+export function TextField({
+  label,
+  error,
+  hint,
+  optional = false,
+  trailing,
+  className = "",
+  ...input
+}) {
   const id = useId();
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
-  const describedBy = [error && errorId, !error && hint && hintId].filter(Boolean).join(" ") || undefined;
+  const describedBy =
+    [error && errorId, !error && hint && hintId].filter(Boolean).join(" ") ||
+    undefined;
 
   return (
     <div className={`field ${error ? "has-error" : ""} ${className}`.trim()}>
@@ -14,7 +24,13 @@ export function TextField({ label, error, hint, optional = false, trailing, clas
         {optional && <span className="field__optional"> (optional)</span>}
       </label>
       <div className="field__control">
-        <input id={id} className={`input ${trailing ? "input--trailing" : ""}`.trim()} aria-invalid={error ? true : undefined} aria-describedby={describedBy} {...input} />
+        <input
+          id={id}
+          className={`input ${trailing ? "input--trailing" : ""}`.trim()}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+          {...input}
+        />
         {trailing}
       </div>
       {error ? (

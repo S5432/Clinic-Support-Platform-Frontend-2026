@@ -1,4 +1,3 @@
-
 const AUTH_PATHS =
   /^\/(?:login|register|forgot-password|reset-password|verify-email|check-email)(?:\/|\?|#|$)/;
 

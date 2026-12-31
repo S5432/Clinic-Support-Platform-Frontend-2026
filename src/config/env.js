@@ -1,8 +1,11 @@
 // Central public configuration. Runtime values override build-time values.
-const runtime = { ...((typeof window !== "undefined" && window.__APP_CONFIG__) || {}) };
+const runtime = {
+  ...((typeof window !== "undefined" && window.__APP_CONFIG__) || {}),
+};
 runtime.API_BASE_URL = runtime.API_BASE_URL ?? runtime.API_URL;
 const build = {
-  API_BASE_URL: import.meta.env.VITE_API_BASE_URL ?? import.meta.env.VITE_API_URL,
+  API_BASE_URL:
+    import.meta.env.VITE_API_BASE_URL ?? import.meta.env.VITE_API_URL,
   DEFAULT_LOCALE: import.meta.env.VITE_DEFAULT_LOCALE,
   AUTH_MODE: import.meta.env.VITE_AUTH_MODE,
   TOKEN_STORAGE: import.meta.env.VITE_TOKEN_STORAGE,
@@ -13,7 +16,9 @@ const build = {
 };
 function pick(key, fallback) {
   const value = runtime[key] ?? build[key];
-  return value === undefined || value === null || value === "" ? fallback : value;
+  return value === undefined || value === null || value === ""
+    ? fallback
+    : value;
 }
 function positiveInt(value, fallback) {
   const parsed = Number.parseInt(String(value), 10);

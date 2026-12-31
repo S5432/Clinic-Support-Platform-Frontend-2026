@@ -10,9 +10,13 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
     command: "npm run dev -- --host 127.0.0.1 --port 5174 --strictPort",
-    env: { ...process.env, VITE_TOKEN_STORAGE: "session", VITE_RESEND_COOLDOWN_SECONDS: "1" } as Record<string, string>,
+    env: {
+      ...process.env,
+      VITE_TOKEN_STORAGE: "session",
+      VITE_RESEND_COOLDOWN_SECONDS: "1",
+    } as Record<string, string>,
     url: "http://127.0.0.1:5174",
     reuseExistingServer: false,
-    timeout: 120_000
-  }
+    timeout: 120_000,
+  },
 });

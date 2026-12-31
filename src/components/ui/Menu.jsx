@@ -1,9 +1,22 @@
-import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { Link } from "react-router-dom";
 
 const MenuContext = createContext({ close: () => {} });
 
-export function Menu({ label, trigger, triggerClassName = "icon-btn", align = "end", children }) {
+export function Menu({
+  label,
+  trigger,
+  triggerClassName = "icon-btn",
+  align = "end",
+  children,
+}) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const panelId = useId();
@@ -21,7 +34,9 @@ export function Menu({ label, trigger, triggerClassName = "icon-btn", align = "e
     };
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
-    rootRef.current?.querySelector('[role="menuitem"]:not([disabled])')?.focus();
+    rootRef.current
+      ?.querySelector('[role="menuitem"]:not([disabled])')
+      ?.focus();
     return () => {
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
@@ -29,8 +44,16 @@ export function Menu({ label, trigger, triggerClassName = "icon-btn", align = "e
   }, [open]);
 
   function onPanelKeyDown(e) {
-    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Home" && e.key !== "End") return;
-    const items = [...e.currentTarget.querySelectorAll('[role="menuitem"]:not([disabled])')];
+    if (
+      e.key !== "ArrowDown" &&
+      e.key !== "ArrowUp" &&
+      e.key !== "Home" &&
+      e.key !== "End"
+    )
+      return;
+    const items = [
+      ...e.currentTarget.querySelectorAll('[role="menuitem"]:not([disabled])'),
+    ];
     if (!items.length) return;
     e.preventDefault();
     const index = items.indexOf(document.activeElement);
@@ -56,15 +79,31 @@ export function Menu({ label, trigger, triggerClassName = "icon-btn", align = "e
         {trigger}
       </button>
       {open && (
-        <div id={panelId} role="menu" aria-label={label} className={`menu__panel glass glass--solid menu__panel--${align}`} onKeyDown={onPanelKeyDown}>
-          <MenuContext.Provider value={{ close: () => setOpen(false) }}>{children}</MenuContext.Provider>
+        <div
+          id={panelId}
+          role="menu"
+          aria-label={label}
+          className={`menu__panel glass glass--solid menu__panel--${align}`}
+          onKeyDown={onPanelKeyDown}
+        >
+          <MenuContext.Provider value={{ close: () => setOpen(false) }}>
+            {children}
+          </MenuContext.Provider>
         </div>
       )}
     </div>
   );
 }
 
-export function MenuItem({ onSelect, to, icon, tone, disabled, title, children }) {
+export function MenuItem({
+  onSelect,
+  to,
+  icon,
+  tone,
+  disabled,
+  title,
+  children,
+}) {
   const { close } = useContext(MenuContext);
   const className = `menu__item ${tone === "danger" ? "is-danger" : ""}`.trim();
   if (to) {

@@ -8,19 +8,21 @@
 - **Part 2 (current delivery):** invitation preview/acceptance, profile management, password change, MFA enable/disable, active session listing/revocation and sign out everywhere.
 
 ## Screens
-| Route | Content | Endpoints |
-|---|---|---|
-| `/register` | Name, email, password, language, timezone, privacy notice (required), marketing (optional) | `POST /auth/register` |
-| `/verify-email` | Reads token, confirms result | `POST /auth/verify-email` |
-| `/resend-verification` | Neutral reply either way | `POST /auth/resend-verification` |
-| `/login` | `200` signs in; `202` goes to MFA | `POST /auth/login` |
-| `/mfa` | 6-digit code, resend countdown | `POST /auth/mfa/verify`, `/resend` |
-| `/forgot-password`, `/reset-password` | Recovery | matching `/auth/*` |
-| `/accept-invitation` | Preview invited email/role/expiry, set password (min 12 characters) | `POST /auth/invitations/preview`, `/accept` |
-| `/account` | Name, phone, language, timezone, marketing preference | `GET/PATCH /users/me` |
-| `/account/security` | Change password, turn MFA on or off, sessions, revoke a session, sign out everywhere | `/auth/change-password`, `/auth/mfa/enable*`, `/auth/mfa/disable`, `/auth/sessions`, `/auth/logout-all` |
+
+| Route                                 | Content                                                                                    | Endpoints                                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `/register`                           | Name, email, password, language, timezone, privacy notice (required), marketing (optional) | `POST /auth/register`                                                                                   |
+| `/verify-email`                       | Reads token, confirms result                                                               | `POST /auth/verify-email`                                                                               |
+| `/resend-verification`                | Neutral reply either way                                                                   | `POST /auth/resend-verification`                                                                        |
+| `/login`                              | `200` signs in; `202` goes to MFA                                                          | `POST /auth/login`                                                                                      |
+| `/mfa`                                | 6-digit code, resend countdown                                                             | `POST /auth/mfa/verify`, `/resend`                                                                      |
+| `/forgot-password`, `/reset-password` | Recovery                                                                                   | matching `/auth/*`                                                                                      |
+| `/accept-invitation`                  | Preview invited email/role/expiry, set password (min 12 characters)                        | `POST /auth/invitations/preview`, `/accept`                                                             |
+| `/account`                            | Name, phone, language, timezone, marketing preference                                      | `GET/PATCH /users/me`                                                                                   |
+| `/account/security`                   | Change password, turn MFA on or off, sessions, revoke a session, sign out everywhere       | `/auth/change-password`, `/auth/mfa/enable*`, `/auth/mfa/disable`, `/auth/sessions`, `/auth/logout-all` |
 
 ## Rules
+
 - Passwords: 8–128 characters for patients, 12–128 for invitations.
 - Remove tokens from the address bar after reading them.
 - Keep the MFA challenge in memory only.
@@ -29,15 +31,17 @@
 - Auth endpoints have a stricter rate limit (default 10 per minute). Show a countdown.
 
 ## Design
+
 Glass panel over soft clinic light, logo draws in once, password strength hint, show/hide control, six-box code input that accepts paste.
 
 ## Tests
+
 Register → verify → login; MFA; expired token; unverified login; invitation; session revoke; reload in cookie mode.
 
 ## Done when
+
 - [ ] All flows pass end to end with console email links.
 - [ ] No MFA challenge, verification token or password-reset token appears in storage, logs or URL history. Regular refresh-token handling remains governed by the Phase 0 setting (memory by default; optional sessionStorage mode; never localStorage).
-
 
 ## Implementation notes
 
@@ -58,7 +62,6 @@ Register → verify → login; MFA; expired token; unverified login; invitation;
 - [x] Reset password with a one-time token; all previous sessions are invalidated by the backend.
 - [x] Add `Retry-After` countdown handling to registration, login, MFA, verification resend, verification, forgot-password and reset-password screens.
 - [ ] Run the full local Playwright suite against the updated archive.
-
 
 ## Part 2 implementation notes
 
